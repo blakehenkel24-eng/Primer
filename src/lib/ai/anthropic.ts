@@ -36,7 +36,7 @@ export async function callClaudeStructured<T extends z.ZodType>(
   const jsonSchema = schema.toJSONSchema() as Anthropic.Tool["input_schema"];
 
   const response = await client.messages.create({
-    model: "claude-sonnet-4-6-20250514",
+    model: "claude-sonnet-4-6",
     max_tokens: maxTokens,
     system: systemContent,
     messages: [{ role: "user", content: userPrompt }],

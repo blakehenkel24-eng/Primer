@@ -83,8 +83,8 @@ export async function POST(req: NextRequest) {
   // 5. Create generation tracking record
   const { error: genError } = await admin.from("generations").insert({
     primer_id: primer.id,
-    current_stage: 0,
-    stage_statuses: {},
+    current_stage: 1,
+    stage_statuses: { "1": "pending", "2": "pending", "3": "pending", "4": "pending", "5": "pending", "6": "pending", "7": "pending" },
     cost_breakdown: {},
   });
 
@@ -112,10 +112,24 @@ export async function POST(req: NextRequest) {
   }
 
   // 7. Trigger Inngest pipeline
-  await inngest.send({
-    name: "primer/generate.requested",
-    data: { primerId: primer.id, userId: user.id },
-  });
+  try {
+    await inngest.send({
+      name: "primer/generate.requested",
+      data: { primerId: primer.id, userId: user.id },
+    });
+  } catch (inngestError) {
+    console.error("Failed to send Inngest event:", inngestError);
+    // Still return the primer — user can retry generation later
+    // Mark primer as failed so it doesn't appear stuck
+    await admin
+      .from("primers")
+      .update({ status: "failed" })
+      .eq("id", primer.id);
+    return NextResponse.json(
+      { error: "Failed to start generation pipeline. Please try again." },
+      { status: 502 }
+    );
+  }
 
   // 8. Return primerId
   return NextResponse.json({ primerId: primer.id }, { status: 201 });
