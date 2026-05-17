@@ -6,8 +6,19 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[];
 
+// Satisfies the GenericRelationship[] constraint required by @supabase/supabase-js
+type NoRelationships = {
+  foreignKeyName: string;
+  columns: string[];
+  isOneToOne?: boolean;
+  referencedRelation: string;
+  referencedColumns: string[];
+}[];
+
 export interface Database {
   public: {
+    Views: Record<string, never>;
+    Functions: Record<string, never>;
     Tables: {
       subscriptions: {
         Row: {
@@ -49,6 +60,7 @@ export interface Database {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: NoRelationships;
       };
       primers: {
         Row: {
@@ -114,6 +126,7 @@ export interface Database {
           completed_at?: string | null;
           generation_duration_ms?: number | null;
         };
+        Relationships: NoRelationships;
       };
       primer_sections: {
         Row: {
@@ -155,6 +168,7 @@ export interface Database {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: NoRelationships;
       };
       sources: {
         Row: {
@@ -190,6 +204,7 @@ export interface Database {
           fetch_method?: "tavily" | "perplexity" | "user_upload";
           created_at?: string;
         };
+        Relationships: NoRelationships;
       };
       primer_sources: {
         Row: {
@@ -216,6 +231,7 @@ export interface Database {
           claim_text?: string | null;
           footnote_number?: number;
         };
+        Relationships: NoRelationships;
       };
       generations: {
         Row: {
@@ -251,6 +267,7 @@ export interface Database {
           error_log?: string | null;
           cost_breakdown?: Json;
         };
+        Relationships: NoRelationships;
       };
     };
   };
