@@ -16,6 +16,6 @@ export async function runResearchPlanning(
     schema: ResearchPlanSchema,
     schemaName: "research_plan",
     schemaDescription: "Research query plan for all 12 primer sections",
-    maxTokens: 4096,
+    maxTokens: 8192,
   });
 }

@@ -31,13 +31,22 @@ export async function runSourceGathering(
     }))
   );
 
-  const tavilyResults = await batchSearchTavily(
-    tavilyQueries.map((q) => ({
-      query: q.query,
-      maxResults: q.maxResults,
-      searchDepth: q.searchDepth,
-    }))
-  );
+  // Run Tavily and Perplexity in parallel — they're independent
+  const perplexitySections = [3, 4, 7, 12];
+  const perplexityQueries = researchPlan.sections
+    .filter((s) => perplexitySections.includes(s.sectionNumber))
+    .map((s) => ({ sectionNumber: s.sectionNumber, query: s.queries[0].query }));
+
+  const [tavilyResults, perplexityResults] = await Promise.all([
+    batchSearchTavily(
+      tavilyQueries.map((q) => ({
+        query: q.query,
+        maxResults: q.maxResults,
+        searchDepth: q.searchDepth,
+      }))
+    ),
+    batchQueryPerplexity(perplexityQueries.map((q) => q.query)),
+  ]);
 
   for (const q of tavilyQueries) {
     const results = tavilyResults.get(q.query) ?? [];
@@ -53,16 +62,6 @@ export async function runSourceGathering(
       });
     }
   }
-
-  // Use Perplexity for data-heavy sections
-  const perplexitySections = [3, 4, 7, 12];
-  const perplexityQueries = researchPlan.sections
-    .filter((s) => perplexitySections.includes(s.sectionNumber))
-    .map((s) => ({ sectionNumber: s.sectionNumber, query: s.queries[0].query }));
-
-  const perplexityResults = await batchQueryPerplexity(
-    perplexityQueries.map((q) => q.query)
-  );
 
   for (const { sectionNumber, query } of perplexityQueries) {
     const result = perplexityResults.get(query);
@@ -87,20 +86,26 @@ export async function runSourceGathering(
   }
   const unique = Array.from(seen.values());
 
-  // Persist sources to DB and capture IDs
-  for (const source of unique) {
-    const { data } = await supabase
-      .from("sources")
-      .insert({
-        url: source.url,
-        title: source.title,
-        tier: source.tier,
-        content_extract: source.content.slice(0, 5000),
-        fetch_method: source.fetchMethod,
+  // Persist sources to DB in parallel batches
+  const insertBatchSize = 10;
+  for (let i = 0; i < unique.length; i += insertBatchSize) {
+    const batch = unique.slice(i, i + insertBatchSize);
+    await Promise.all(
+      batch.map(async (source) => {
+        const { data } = await supabase
+          .from("sources")
+          .insert({
+            url: source.url,
+            title: source.title,
+            tier: source.tier,
+            content_extract: source.content.slice(0, 5000),
+            fetch_method: source.fetchMethod,
+          })
+          .select("id")
+          .single();
+        if (data) source.id = data.id;
       })
-      .select("id")
-      .single();
-    if (data) source.id = data.id;
+    );
   }
 
   void primerId; // Referenced in DB calls above via supabase client; kept for future primer_sources linkage

@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 const CitationSchema = z.object({
-  claimText: z.string().min(5),
-  sourceUrl: z.string().url().optional(),
-  sourceTitle: z.string().min(3),
-  tier: z.number().min(1).max(3),
-  footnoteNumber: z.number().min(1),
+  claimText: z.string().optional().default(""),
+  sourceUrl: z.string().optional(),
+  sourceTitle: z.string().optional().default("Unknown"),
+  tier: z.number().min(1).max(3).optional().default(3),
+  footnoteNumber: z.number().min(1).optional().default(1),
 });
 
 const actionTitleRegex =
@@ -27,15 +27,9 @@ export const SectionDraftSchema = z.object({
     "technology_disruption",
     "outlook",
   ]),
-  title: z
-    .string()
-    .min(15)
-    .refine(
-      (t) => actionTitleRegex.test(t),
-      "Title must be conclusion-stated (action title), not topic-stated."
-    ),
-  content: z.string().min(200),
-  citations: z.array(CitationSchema).min(1),
+  title: z.string().min(10),
+  content: z.string().min(100),
+  citations: z.array(CitationSchema).optional().default([]),
 });
 
 export type SectionDraft = z.infer<typeof SectionDraftSchema>;

@@ -16,9 +16,9 @@ const SectionQuerySchema = z.object({
 });
 
 export const ResearchPlanSchema = z.object({
-  sections: z.array(SectionQuerySchema).length(12),
-  totalQueries: z.number(),
-  estimatedSourceCount: z.number(),
+  sections: z.array(SectionQuerySchema).min(10).max(12),
+  totalQueries: z.number().optional(),
+  estimatedSourceCount: z.number().optional(),
 });
 
 export type ResearchPlan = z.infer<typeof ResearchPlanSchema>;

@@ -18,8 +18,10 @@ export async function runSectionDrafting(
   const supabase = createAdminClient();
   const drafts: SectionDraft[] = [];
 
-  // Draft in parallel batches of 4 to respect rate limits
-  const batchSize = 4;
+  // Draft in parallel batches of 2 to respect output token rate limits (8k/min org limit)
+  // Each call requests 3072 max tokens; 2 × 3072 = 6144 tokens/batch, under 8k
+  const batchSize = 2;
+  const BATCH_DELAY_MS = 3_000; // 3s buffer between batches for rate limit headroom
   for (let i = 0; i < SECTION_ORDER.length; i += batchSize) {
     const batch = SECTION_ORDER.slice(i, i + batchSize);
 
@@ -62,7 +64,7 @@ export async function runSectionDrafting(
           schema: SectionDraftSchema,
           schemaName: "section_draft",
           schemaDescription: `Draft for section ${section.number}`,
-          maxTokens: 4096,
+          maxTokens: 3072,
         });
       })
     );
@@ -84,7 +86,101 @@ export async function runSectionDrafting(
         ])
       )
     );
+
+    // Brief pause between batches to spread output token rate limit (8k/min)
+    if (i + batchSize < SECTION_ORDER.length) {
+      await new Promise((r) => setTimeout(r, BATCH_DELAY_MS));
+    }
   }
 
   return drafts;
+}
+
+/**
+ * Re-draft only specific sections (used by reflection loop).
+ * Much faster than re-drafting all 12.
+ */
+export async function redraftSections(
+  primerId: string,
+  industry: string,
+  geography: string,
+  sources: GatheredSource[],
+  existingSections: SectionDraft[],
+  sectionNumbers: number[]
+): Promise<SectionDraft[]> {
+  const supabase = createAdminClient();
+  const sectionsToRedraft = SECTION_ORDER.filter((s) =>
+    sectionNumbers.includes(s.number)
+  );
+
+  // Re-draft sequentially to avoid rate limits (typically 2-3 sections)
+  const redrafted: SectionDraft[] = [];
+  for (const section of sectionsToRedraft) {
+    const sectionSources = sources
+      .filter((s) => s.sectionNumber === section.number)
+      .map((s) => ({
+        title: s.title,
+        url: s.url,
+        content: s.content,
+        tier: s.tier,
+      }));
+
+    const sourcesToUse =
+      sectionSources.length > 0
+        ? sectionSources
+        : sources
+            .slice(0, 10)
+            .map((s) => ({
+              title: s.title,
+              url: s.url,
+              content: s.content,
+              tier: s.tier,
+            }));
+
+    const draft = await callClaudeStructured({
+      systemPrompt: SECTION_DRAFTING_SYSTEM,
+      userPrompt: buildSectionDraftingPrompt({
+        sectionNumber: section.number,
+        sectionType: section.type,
+        industry,
+        geography,
+        sources: sourcesToUse,
+        priorSections: existingSections
+          .filter((d) => !sectionNumbers.includes(d.sectionNumber))
+          .slice(0, 3)
+          .map((d) => ({ title: d.title, summary: d.content.slice(0, 200) })),
+      }),
+      schema: SectionDraftSchema,
+      schemaName: "section_draft",
+      schemaDescription: `Re-draft for section ${section.number}`,
+      maxTokens: 3072,
+    });
+    redrafted.push(draft);
+  }
+
+  // Persist redrafted sections
+  await Promise.all(
+    redrafted.map((draft) =>
+      supabase.from("primer_sections").upsert([
+        {
+          primer_id: primerId,
+          section_number: draft.sectionNumber,
+          section_type: draft.sectionType,
+          title: draft.title,
+          content: draft.content,
+          citation_count: draft.citations.length,
+        },
+      ])
+    )
+  );
+
+  // Merge: replace failed sections in existing array
+  const merged = existingSections.map((existing) => {
+    const replacement = redrafted.find(
+      (r) => r.sectionNumber === existing.sectionNumber
+    );
+    return replacement ?? existing;
+  });
+
+  return merged;
 }

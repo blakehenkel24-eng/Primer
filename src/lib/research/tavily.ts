@@ -54,7 +54,7 @@ export async function searchTavily(options: TavilySearchOptions): Promise<Tavily
 
 export async function batchSearchTavily(queries: TavilySearchOptions[]): Promise<Map<string, TavilyResult[]>> {
   const results = new Map<string, TavilyResult[]>();
-  const batchSize = 5;
+  const batchSize = 8;
   for (let i = 0; i < queries.length; i += batchSize) {
     const batch = queries.slice(i, i + batchSize);
     const batchResults = await Promise.all(

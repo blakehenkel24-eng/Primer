@@ -120,7 +120,7 @@ export async function batchQueryPerplexity(queries: string[]): Promise<Map<strin
     } catch {
       results.set(query, { answer: "", citations: [] });
     }
-    await new Promise((r) => setTimeout(r, 200));
+    await new Promise((r) => setTimeout(r, 50));
   }
   return results;
 }

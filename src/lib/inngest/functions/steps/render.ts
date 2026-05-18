@@ -40,29 +40,33 @@ export async function runRender(
 }
 
 async function generatePdf(html: string): Promise<Buffer> {
-  const response = await fetch("https://chrome.browserless.io/pdf", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.BROWSERLESS_API_KEY}`,
-    },
-    body: JSON.stringify({
-      html,
-      options: {
-        format: "A4",
-        margin: {
-          top: "1in",
-          right: "0.75in",
-          bottom: "1in",
-          left: "0.75in",
+  const apiKey = process.env.BROWSERLESS_API_KEY;
+  if (!apiKey) throw new Error("BROWSERLESS_API_KEY is not set");
+
+  const response = await fetch(
+    `https://production-sfo.browserless.io/pdf?token=${apiKey}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        html,
+        options: {
+          format: "A4",
+          margin: {
+            top: "1in",
+            right: "0.75in",
+            bottom: "1in",
+            left: "0.75in",
+          },
+          printBackground: true,
         },
-        printBackground: true,
-      },
-    }),
-  });
+      }),
+    }
+  );
 
   if (!response.ok) {
-    throw new Error(`Browserless PDF generation failed: ${response.status}`);
+    const body = await response.text().catch(() => "");
+    throw new Error(`Browserless PDF generation failed: ${response.status} ${body.slice(0, 200)}`);
   }
 
   return Buffer.from(await response.arrayBuffer());

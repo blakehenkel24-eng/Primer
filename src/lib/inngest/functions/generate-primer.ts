@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { runScopeClarification } from "./steps/scope-clarification";
 import { runResearchPlanning } from "./steps/research-planning";
 import { runSourceGathering } from "./steps/source-gathering";
-import { runSectionDrafting } from "./steps/section-drafting";
+import { runSectionDrafting, redraftSections } from "./steps/section-drafting";
 import { runMarketSizing } from "./steps/market-sizing";
 import { runAssemblyAndQualityCheck } from "./steps/assembly-quality";
 import { runRender } from "./steps/render";
@@ -13,7 +13,9 @@ import {
   markGenerationFailed,
 } from "./helpers/progress";
 
-const MAX_QUALITY_RETRIES = 2;
+// Set to 0 to skip re-draft loop — 8k output tokens/min org limit makes retries impractical
+// Increase when on a higher Anthropic billing tier (Build tier = 80k/min)
+const MAX_QUALITY_RETRIES = 0;
 
 export const generatePrimer = inngest.createFunction(
   {
@@ -70,32 +72,33 @@ export const generatePrimer = inngest.createFunction(
         return result;
       });
 
-      // Stage 4: Section Drafting
-      let sections = await step.run("section-drafting", async () => {
-        await updateProgress(primerId, 4);
-        const result = await runSectionDrafting(
-          primerId,
-          primer.industry,
-          primer.geography,
-          sources
-        );
-        await updateProgress(primerId, 4);
-        return result;
-      });
+      // Stages 4 & 5: Section Drafting + Market Sizing (parallel — both only need sources)
+      const [sectionsResult] = await Promise.all([
+        step.run("section-drafting", async () => {
+          await updateProgress(primerId, 4);
+          const result = await runSectionDrafting(
+            primerId,
+            primer.industry,
+            primer.geography,
+            sources
+          );
+          await updateProgress(primerId, 4);
+          return result;
+        }),
+        step.run("market-sizing", async () => {
+          await updateProgress(primerId, 5);
+          const result = await runMarketSizing(
+            primer.industry,
+            primer.geography,
+            sources
+          );
+          await updateProgress(primerId, 5);
+          return result;
+        }),
+      ]);
+      let sections = sectionsResult;
 
-      // Stage 5: Market Sizing
-      await step.run("market-sizing", async () => {
-        await updateProgress(primerId, 5);
-        const result = await runMarketSizing(
-          primer.industry,
-          primer.geography,
-          sources
-        );
-        await updateProgress(primerId, 5);
-        return result;
-      });
-
-      // Stage 6: Assembly & Quality Check (with reflection loop)
+      // Stage 6: Assembly & Quality Check (with targeted reflection loop)
       await step.run("assembly-quality", async () => {
         await updateProgress(primerId, 6);
 
@@ -104,11 +107,17 @@ export const generatePrimer = inngest.createFunction(
 
         while (result.needsRegen && retries < MAX_QUALITY_RETRIES) {
           retries++;
-          sections = await runSectionDrafting(
+          // Only re-draft failed sections, not all 12
+          const failedNumbers = result.failedSectionNumbers;
+          if (failedNumbers.length === 0) break;
+
+          sections = await redraftSections(
             primerId,
             primer.industry,
             primer.geography,
-            sources
+            sources,
+            sections,
+            failedNumbers
           );
           result = await runAssemblyAndQualityCheck(sections, sources);
         }
