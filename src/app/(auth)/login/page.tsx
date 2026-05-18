@@ -25,22 +25,22 @@ export default function LoginPage() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold text-center">Sign in to Primer</h1>
+      <h1 className="text-center text-3xl">Sign in to Primer</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
-          <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+          <label htmlFor="email" className="font-mono-label block" style={{ color: "var(--color-stone)" }}>Email</label>
+          <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="brand-input mt-2" />
         </div>
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-gray-700">Password</label>
-          <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+          <label htmlFor="password" className="font-mono-label block" style={{ color: "var(--color-stone)" }}>Password</label>
+          <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required className="brand-input mt-2" />
         </div>
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button type="submit" disabled={loading} className="w-full rounded-md bg-blue-600 px-4 py-2 text-white font-medium hover:bg-blue-700 disabled:opacity-50">
+        {error && <p className="rounded-md border px-3 py-2 text-sm" style={{ borderColor: "var(--color-sienna)", color: "var(--color-sienna)" }}>{error}</p>}
+        <button type="submit" disabled={loading} className="brand-button w-full px-4 py-2 disabled:opacity-50">
           {loading ? "Signing in..." : "Sign in"}
         </button>
       </form>
-      <p className="text-center text-sm text-gray-600">No account? <Link href="/signup" className="text-blue-600 hover:underline">Sign up</Link></p>
+      <p className="text-center text-sm" style={{ color: "var(--color-stone)" }}>No account? <Link href="/signup" className="brand-link hover:underline">Sign up</Link></p>
     </>
   );
 }

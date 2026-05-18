@@ -4,12 +4,12 @@ import Link from "next/link";
 type PrimerStatus = "draft" | "scope_confirmed" | "generating" | "complete" | "failed";
 
 function StatusBadge({ status }: { status: PrimerStatus }) {
-  const styles: Record<PrimerStatus, string> = {
-    draft: "bg-gray-100 text-gray-600",
-    scope_confirmed: "bg-yellow-100 text-yellow-700",
-    generating: "bg-blue-100 text-blue-700",
-    complete: "bg-green-100 text-green-700",
-    failed: "bg-red-100 text-red-600",
+  const styles: Record<PrimerStatus, React.CSSProperties> = {
+    draft: { background: "var(--color-bone)", color: "var(--color-stone)" },
+    scope_confirmed: { background: "var(--color-ochre-soft)", color: "var(--color-ink)" },
+    generating: { background: "var(--color-ochre-soft)", color: "var(--color-sienna)" },
+    complete: { background: "var(--color-paper)", color: "var(--color-sienna)" },
+    failed: { background: "rgb(122 46 31 / 10%)", color: "var(--color-sienna)" },
   };
 
   const labels: Record<PrimerStatus, string> = {
@@ -22,7 +22,8 @@ function StatusBadge({ status }: { status: PrimerStatus }) {
 
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${styles[status]}`}
+      className="font-mono-label inline-flex items-center rounded-full px-2.5 py-1"
+      style={styles[status]}
     >
       {labels[status]}
     </span>
@@ -47,31 +48,38 @@ export default async function DashboardPage() {
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Your Primers</h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="font-mono-label mb-2" style={{ color: "var(--color-stone)" }}>
+            Library
+          </p>
+          <h1 className="text-3xl">Your Primers</h1>
+          <p className="mt-2 text-sm" style={{ color: "var(--color-stone)" }}>
             Consulting-grade industry analyses generated for you.
           </p>
         </div>
         <Link
           href="/new"
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
+          className="brand-button px-4 py-2 text-sm"
         >
           + New Primer
         </Link>
       </div>
 
       {isEmpty ? (
-        <div className="flex flex-col items-center justify-center py-24 text-center border-2 border-dashed border-gray-200 rounded-xl">
-          <div className="text-4xl mb-4">📄</div>
-          <h2 className="text-lg font-semibold text-gray-800 mb-2">
+        <div
+          className="brand-panel flex flex-col items-center justify-center rounded-md border-dashed py-24 text-center"
+        >
+          <p className="font-mono-label mb-3" style={{ color: "var(--color-ochre)" }}>
+            Empty
+          </p>
+          <h2 className="mb-2 text-2xl">
             No primers yet
           </h2>
-          <p className="text-sm text-gray-500 mb-6 max-w-xs">
+          <p className="mb-6 max-w-xs text-sm leading-6" style={{ color: "var(--color-stone)" }}>
             Generate your first consulting-grade industry primer in minutes.
           </p>
           <Link
             href="/new"
-            className="rounded-md bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
+            className="brand-button px-5 py-2.5 text-sm"
           >
             Generate your first primer
           </Link>
@@ -93,24 +101,26 @@ export default async function DashboardPage() {
               <Link
                 key={primer.id}
                 href={href}
-                className="block rounded-xl border border-gray-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-blue-200 transition-all"
+                className="brand-panel block rounded-md p-5 transition-colors hover:border-[var(--color-ochre)]"
               >
                 <div className="flex items-start justify-between gap-3 mb-3">
-                  <h3 className="text-sm font-semibold text-gray-900 leading-snug line-clamp-2">
+                  <h3 className="text-base leading-snug line-clamp-2">
                     {primer.title ?? primer.industry}
                   </h3>
                   <StatusBadge status={primer.status} />
                 </div>
-                <div className="space-y-1 text-xs text-gray-500">
+                <div className="space-y-1 text-xs" style={{ color: "var(--color-stone)" }}>
                   <p>
-                    <span className="font-medium text-gray-700">Industry:</span>{" "}
+                    <span className="font-medium" style={{ color: "var(--color-ink)" }}>Industry:</span>{" "}
                     {primer.industry}
                   </p>
                   <p>
-                    <span className="font-medium text-gray-700">Geography:</span>{" "}
+                    <span className="font-medium" style={{ color: "var(--color-ink)" }}>Geography:</span>{" "}
                     {primer.geography}
                   </p>
-                  <p className="pt-1 text-gray-400">{createdAt}</p>
+                  <p className="font-mono-label pt-2" style={{ color: "var(--color-stone)" }}>
+                    {createdAt}
+                  </p>
                 </div>
               </Link>
             );

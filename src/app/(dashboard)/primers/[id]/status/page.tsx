@@ -40,13 +40,15 @@ function StageIndicator({
   return (
     <li className="flex items-center gap-3">
       <div
-        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-all ${
-          isDone
-            ? "bg-green-500 text-white"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-all"
+        style={{
+          background: isDone
+            ? "var(--color-sienna)"
             : isActive
-            ? "bg-blue-600 text-white"
-            : "bg-gray-100 text-gray-400"
-        }`}
+              ? "var(--color-ochre)"
+              : "var(--color-bone)",
+          color: isDone || isActive ? "var(--color-paper)" : "var(--color-stone)",
+        }}
       >
         {isDone ? (
           <svg
@@ -63,20 +65,21 @@ function StageIndicator({
         )}
       </div>
       <span
-        className={`text-sm font-medium transition-colors ${
-          isDone
-            ? "text-green-700"
+        className="text-sm font-medium transition-colors"
+        style={{
+          color: isDone
+            ? "var(--color-sienna)"
             : isActive
-            ? "text-blue-700"
-            : "text-gray-400"
-        }`}
+              ? "var(--color-ochre)"
+              : "var(--color-stone)",
+        }}
       >
         {label}
         {isActive && (
           <span className="ml-2 inline-flex gap-0.5">
-            <span className="animate-bounce h-1 w-1 rounded-full bg-blue-500 [animation-delay:-0.3s]" />
-            <span className="animate-bounce h-1 w-1 rounded-full bg-blue-500 [animation-delay:-0.15s]" />
-            <span className="animate-bounce h-1 w-1 rounded-full bg-blue-500" />
+            <span className="h-1 w-1 animate-bounce rounded-full bg-[var(--color-ochre)] [animation-delay:-0.3s]" />
+            <span className="h-1 w-1 animate-bounce rounded-full bg-[var(--color-ochre)] [animation-delay:-0.15s]" />
+            <span className="h-1 w-1 animate-bounce rounded-full bg-[var(--color-ochre)]" />
           </span>
         )}
       </span>
@@ -156,7 +159,7 @@ export default function StatusPage() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--color-ochre)] border-t-transparent" />
       </div>
     );
   }
@@ -164,16 +167,18 @@ export default function StatusPage() {
   if (failed) {
     return (
       <div className="max-w-md mx-auto mt-16 text-center">
-        <div className="text-4xl mb-4">⚠️</div>
-        <h2 className="text-lg font-semibold text-gray-800 mb-2">
+        <p className="font-mono-label mb-3" style={{ color: "var(--color-sienna)" }}>
+          Error
+        </p>
+        <h2 className="mb-2 text-2xl">
           Generation failed
         </h2>
-        <p className="text-sm text-gray-500 mb-6">
+        <p className="mb-6 text-sm leading-6" style={{ color: "var(--color-stone)" }}>
           {generation?.error_log ?? "An unexpected error occurred."}
         </p>
         <a
           href="/new"
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
+          className="brand-button px-4 py-2 text-sm"
         >
           Try again
         </a>
@@ -190,32 +195,35 @@ export default function StatusPage() {
   return (
     <div className="max-w-lg mx-auto mt-8">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 mb-1">
+        <p className="font-mono-label mb-2" style={{ color: "var(--color-stone)" }}>
+          Generation
+        </p>
+        <h1 className="mb-2 text-3xl">
           {isComplete ? "Primer ready!" : "Generating your primer…"}
         </h1>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm leading-6" style={{ color: "var(--color-stone)" }}>
           {isComplete
             ? "Your primer has been generated."
-            : "Usually takes 4–7 minutes. You can leave this page and come back."}
+            : "Usually takes 4-7 minutes. You can leave this page and come back."}
         </p>
       </div>
 
       {/* Progress bar */}
       <div className="mb-8">
-        <div className="flex justify-between text-xs text-gray-400 mb-1.5">
+        <div className="font-mono-label mb-2 flex justify-between" style={{ color: "var(--color-stone)" }}>
           <span>Progress</span>
           <span>{progressPercent}%</span>
         </div>
-        <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--color-paper)]">
           <div
-            className="h-2 rounded-full bg-blue-500 transition-all duration-700"
+            className="h-2 rounded-full bg-[var(--color-ochre)] transition-all duration-700"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
       </div>
 
       {/* Stage list */}
-      <ol className="space-y-3 bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+      <ol className="brand-panel space-y-3 rounded-md p-6">
         {STAGE_LABELS.map((label, i) => (
           <StageIndicator
             key={label}

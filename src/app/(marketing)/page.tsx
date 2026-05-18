@@ -8,19 +8,19 @@ export const metadata = {
 
 const PILLARS = [
   {
-    icon: "📎",
+    label: "01",
     title: "Cited sources",
     description:
       "Every claim is backed by Tier-1 sources: industry reports, government databases, and peer-reviewed research. No hallucinations.",
   },
   {
-    icon: "📋",
+    label: "02",
     title: "12-section structure",
     description:
       "Industry overview, market sizing, competitive landscape, regulatory environment, and more — the same framework top consultants use.",
   },
   {
-    icon: "✏️",
+    label: "03",
     title: "Action titles",
     description:
       "Section headers written as insights, not labels. \"Consolidation is accelerating\" instead of \"Competitive Landscape.\"",
@@ -32,12 +32,15 @@ export default function LandingPage() {
     <>
       {/* Hero */}
       <section className="max-w-4xl mx-auto px-6 py-24 text-center">
-        <h1 className="text-5xl font-extrabold text-gray-900 leading-tight mb-6">
+        <p className="font-mono-label mb-4" style={{ color: "var(--color-ochre)" }}>
+          Operator-grade briefings
+        </p>
+        <h1 className="mb-6 text-5xl leading-tight" style={{ color: "var(--color-ink)" }}>
           Consulting-grade industry primers
           <br />
-          <span className="text-blue-600">in 7 minutes</span>
+          <span style={{ color: "var(--color-sienna)" }}>in 7 minutes</span>
         </h1>
-        <p className="text-xl text-gray-500 max-w-2xl mx-auto mb-10">
+        <p className="mx-auto mb-10 max-w-2xl text-xl leading-8" style={{ color: "var(--color-stone)" }}>
           Primer uses AI to produce fully-cited, 12-section industry analyses — the
           kind that would take an analyst two days to write. You describe the
           industry; Primer does the rest.
@@ -45,37 +48,42 @@ export default function LandingPage() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/signup"
-            className="rounded-xl bg-blue-600 px-8 py-3.5 text-base font-semibold text-white hover:bg-blue-700 transition-colors shadow-sm"
+            className="brand-button px-8 py-3.5 text-base"
           >
             Generate your first primer free
           </Link>
           <Link
             href="/pricing"
-            className="rounded-xl border border-gray-200 px-8 py-3.5 text-base font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+            className="rounded-md border px-8 py-3.5 text-base font-semibold transition-colors hover:bg-[var(--color-paper)]"
+            style={{ borderColor: "var(--color-line)", color: "var(--color-ink)" }}
           >
             See pricing
           </Link>
         </div>
-        <p className="mt-4 text-sm text-gray-400">No credit card required.</p>
+        <p className="font-mono-label mt-5" style={{ color: "var(--color-stone)" }}>
+          No credit card required
+        </p>
       </section>
 
       {/* Pillars */}
-      <section className="bg-gray-50 border-t border-b border-gray-100 py-20">
+      <section className="border-y py-20" style={{ borderColor: "var(--color-line)", background: "rgb(251 248 242 / 55%)" }}>
         <div className="max-w-5xl mx-auto px-6">
-          <h2 className="text-2xl font-bold text-gray-900 text-center mb-12">
+          <h2 className="mb-12 text-center text-3xl">
             Built the way consulting primers should be
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {PILLARS.map((pillar) => (
               <div
                 key={pillar.title}
-                className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm"
+                className="brand-panel rounded-md p-8"
               >
-                <div className="text-3xl mb-4">{pillar.icon}</div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">
+                <p className="font-mono-label mb-4" style={{ color: "var(--color-ochre)" }}>
+                  {pillar.label}
+                </p>
+                <h3 className="mb-2 text-xl">
                   {pillar.title}
                 </h3>
-                <p className="text-sm text-gray-500 leading-relaxed">
+                <p className="text-sm leading-6" style={{ color: "var(--color-stone)" }}>
                   {pillar.description}
                 </p>
               </div>
@@ -86,16 +94,16 @@ export default function LandingPage() {
 
       {/* Final CTA */}
       <section className="max-w-3xl mx-auto px-6 py-24 text-center">
-        <h2 className="text-3xl font-extrabold text-gray-900 mb-4">
+        <h2 className="mb-4 text-3xl">
           Your first primer is free
         </h2>
-        <p className="text-lg text-gray-500 mb-8">
+        <p className="mb-8 text-lg leading-7" style={{ color: "var(--color-stone)" }}>
           Sign up in seconds and generate a full industry primer at no cost.
           No credit card needed.
         </p>
         <Link
           href="/signup"
-          className="rounded-xl bg-blue-600 px-8 py-3.5 text-base font-semibold text-white hover:bg-blue-700 transition-colors shadow-sm"
+          className="brand-button px-8 py-3.5 text-base"
         >
           Get started free
         </Link>

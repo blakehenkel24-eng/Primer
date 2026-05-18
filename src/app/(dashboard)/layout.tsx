@@ -8,11 +8,25 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (!user) redirect("/login");
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="bg-white border-b border-gray-200 px-6 py-4">
+    <div className="min-h-screen">
+      <nav
+        className="border-b px-6 py-4"
+        style={{
+          background: "color-mix(in srgb, var(--color-paper) 92%, white)",
+          borderColor: "var(--color-line)",
+        }}
+      >
         <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <Link href="/" className="text-xl font-bold text-gray-900">Primer</Link>
-          <span className="text-sm text-gray-500">{user.email}</span>
+          <Link
+            href="/"
+            className="font-newsreader text-2xl font-medium"
+            style={{ color: "var(--color-ink)" }}
+          >
+            Primer
+          </Link>
+          <span className="font-mono-label" style={{ color: "var(--color-stone)" }}>
+            {user.email}
+          </span>
         </div>
       </nav>
       <main className="max-w-7xl mx-auto px-6 py-8">{children}</main>

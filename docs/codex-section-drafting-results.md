@@ -25,6 +25,17 @@ Validator artifact: `.omx/specs/autoresearch-section-drafting/result.json`
 
 Iteration 1 added section-specific wrong/right action-title examples to `buildSectionDraftingPrompt()` and tightened title validation so substring accidents like `Sizing` no longer satisfy the action-title regex. This targets the biggest likely Stage 5 failure: sections 5-11 often need different conclusion-title shapes than the market-sizing example.
 
+## Formatting and brand pass
+
+The follow-on pass aligns Primer's app shell, auth flow, dashboard, generation status, reader view, and generated HTML/PDF output to the Ops2EBITDA brand system:
+
+| Surface | Improvement |
+|---|---|
+| App UI | Uses bone/paper/ink/stone/ochre/sienna tokens, restrained borders, Newsreader display type, Geist body type, and JetBrains Mono labels. |
+| Primer reader | Uses numbered editorial sections, lighter divider rules, compact metadata, and a quieter PDF action. |
+| Generated primer output | Uses the same document palette and typography in Browserless HTML/PDF rendering. |
+| Markdown rendering | Converts bullets and markdown tables into real HTML lists and tables before PDF generation. |
+
 ## Biggest wins
 
 Action-title compliance improved because each section now gets a concrete exemplar in its own genre: value chain, Porter's, M&A, regulatory, technology, and outlook no longer need to infer title style from market sizing.

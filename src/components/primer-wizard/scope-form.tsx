@@ -61,9 +61,10 @@ export function ScopeForm() {
       <div>
         <label
           htmlFor="industry"
-          className="block text-sm font-medium text-gray-700 mb-1"
+          className="font-mono-label block mb-2"
+          style={{ color: "var(--color-stone)" }}
         >
-          Industry <span className="text-red-500">*</span>
+          Industry <span style={{ color: "var(--color-sienna)" }}>*</span>
         </label>
         <input
           id="industry"
@@ -72,7 +73,7 @@ export function ScopeForm() {
           onChange={(e) => setIndustry(e.target.value)}
           placeholder="e.g. Commercial Real Estate Software"
           disabled={loading}
-          className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50"
+          className="brand-input disabled:opacity-50"
           required
         />
       </div>
@@ -80,7 +81,8 @@ export function ScopeForm() {
       <div>
         <label
           htmlFor="geography"
-          className="block text-sm font-medium text-gray-700 mb-1"
+          className="font-mono-label block mb-2"
+          style={{ color: "var(--color-stone)" }}
         >
           Geography
         </label>
@@ -89,7 +91,7 @@ export function ScopeForm() {
           value={geography}
           onChange={(e) => setGeography(e.target.value)}
           disabled={loading}
-          className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50"
+          className="brand-input disabled:opacity-50"
         >
           {GEOGRAPHY_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -102,10 +104,13 @@ export function ScopeForm() {
       <div>
         <label
           htmlFor="scope-notes"
-          className="block text-sm font-medium text-gray-700 mb-1"
+          className="font-mono-label block mb-2"
+          style={{ color: "var(--color-stone)" }}
         >
           Scope Notes{" "}
-          <span className="text-gray-400 font-normal">(optional)</span>
+          <span className="font-normal" style={{ color: "var(--color-stone)" }}>
+            (optional)
+          </span>
         </label>
         <textarea
           id="scope-notes"
@@ -114,12 +119,15 @@ export function ScopeForm() {
           placeholder="Any focus areas, sub-segments, or context to guide the primer…"
           rows={4}
           disabled={loading}
-          className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50 resize-none"
+          className="brand-input resize-none disabled:opacity-50"
         />
       </div>
 
       {error && (
-        <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">
+        <p
+          className="rounded-md border px-3 py-2 text-sm"
+          style={{ borderColor: "var(--color-sienna)", color: "var(--color-sienna)" }}
+        >
           {error}
         </p>
       )}
@@ -127,7 +135,7 @@ export function ScopeForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        className="brand-button w-full px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? "Generating…" : "Generate Primer"}
       </button>

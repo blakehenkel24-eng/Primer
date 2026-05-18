@@ -83,7 +83,9 @@ function buildPrimerHtml(title: string, sections: SectionDraft[]): string {
     .sort((a, b) => a.sectionNumber - b.sectionNumber)
     .map(
       (s) =>
-        `<section><h2>${escapeHtml(s.title)}</h2><div>${markdownToHtml(s.content)}</div></section>`
+        `<section><div class="section-kicker">Section ${s.sectionNumber
+          .toString()
+          .padStart(2, "0")}</div><h2>${escapeHtml(s.title)}</h2><div class="section-body">${markdownToHtml(s.content)}</div></section>`
     )
     .join("\n");
 
@@ -99,12 +101,16 @@ function buildPrimerHtml(title: string, sections: SectionDraft[]): string {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300..600&display=swap" rel="stylesheet">
   <style>${PRIMER_CSS}</style>
 </head>
 <body>
   <header>
+    <div class="eyebrow">Operator-grade industry primer</div>
     <h1>${escapeHtml(title)}</h1>
-    <p>Generated: ${generatedDate}</p>
+    <p>Generated ${generatedDate}</p>
   </header>
   <main>${sectionHtml}</main>
 </body>
@@ -112,15 +118,121 @@ function buildPrimerHtml(title: string, sections: SectionDraft[]): string {
 }
 
 function markdownToHtml(md: string): string {
-  return escapeHtml(md)
-    .replace(/^### (.+)$/gm, "<h4>$1</h4>")
-    .replace(/^## (.+)$/gm, "<h3>$1</h3>")
+  const lines = md.replace(/\r\n/g, "\n").split("\n");
+  const output: string[] = [];
+  let paragraph: string[] = [];
+  let list: string[] = [];
+
+  const flushParagraph = () => {
+    if (paragraph.length === 0) return;
+    output.push(`<p>${paragraph.join(" ")}</p>`);
+    paragraph = [];
+  };
+
+  const flushList = () => {
+    if (list.length === 0) return;
+    output.push(`<ul>${list.join("")}</ul>`);
+    list = [];
+  };
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const rawLine = lines[i];
+    const line = rawLine.trim();
+
+    if (!line) {
+      flushParagraph();
+      flushList();
+      continue;
+    }
+
+    if (isTableStart(lines, i)) {
+      flushParagraph();
+      flushList();
+      const tableLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        tableLines.push(lines[i]);
+        i += 1;
+      }
+      i -= 1;
+      output.push(tableToHtml(tableLines));
+      continue;
+    }
+
+    if (line.startsWith("- ")) {
+      flushParagraph();
+      list.push(`<li>${formatInline(escapeHtml(line.slice(2).trim()))}</li>`);
+      continue;
+    }
+
+    flushList();
+
+    if (line.startsWith("### ")) {
+      flushParagraph();
+      output.push(`<h4>${formatInline(escapeHtml(line.slice(4).trim()))}</h4>`);
+      continue;
+    }
+
+    if (line.startsWith("## ")) {
+      flushParagraph();
+      output.push(`<h3>${formatInline(escapeHtml(line.slice(3).trim()))}</h3>`);
+      continue;
+    }
+
+    paragraph.push(formatInline(escapeHtml(line)));
+  }
+
+  flushParagraph();
+  flushList();
+
+  return output.join("\n");
+}
+
+function isTableStart(lines: string[], index: number): boolean {
+  return (
+    lines[index]?.trim().startsWith("|") === true &&
+    index + 1 < lines.length &&
+    isTableSeparator(lines[index + 1])
+  );
+}
+
+function isTableSeparator(line: string): boolean {
+  return /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line.trim());
+}
+
+function tableToHtml(lines: string[]): string {
+  const [headerLine, , ...bodyLines] = lines;
+  const headers = splitTableRow(headerLine);
+  const bodyRows = bodyLines.map(splitTableRow).filter((row) => row.length > 0);
+
+  const headerHtml = headers
+    .map((cell) => `<th>${formatInline(escapeHtml(cell))}</th>`)
+    .join("");
+  const bodyHtml = bodyRows
+    .map(
+      (row) =>
+        `<tr>${row
+          .map((cell) => `<td>${formatInline(escapeHtml(cell))}</td>`)
+          .join("")}</tr>`
+    )
+    .join("");
+
+  return `<table><thead><tr>${headerHtml}</tr></thead><tbody>${bodyHtml}</tbody></table>`;
+}
+
+function splitTableRow(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((cell) => cell.trim());
+}
+
+function formatInline(value: string): string {
+  return value
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*(.+?)\*/g, "<em>$1</em>")
-    .replace(/^\- (.+)$/gm, "<li>$1</li>")
-    .replace(/\[(\d+)\]/g, "<sup>[$1]</sup>")
-    .replace(/\n\n/g, "</p><p>")
-    .replace(/^(?!<)(.+)$/gm, "<p>$1</p>");
+    .replace(/(^|[^*])\*(?!\*)([^*]+)\*/g, "$1<em>$2</em>")
+    .replace(/\[(\d+)\]/g, "<sup>[$1]</sup>");
 }
 
 function escapeHtml(value: string): string {
@@ -139,16 +251,134 @@ function assertUploadSucceeded(error: { message: string } | null, path: string):
 }
 
 const PRIMER_CSS = `
-body { font-family: Georgia, serif; line-height: 1.6; color: #1a1a1a; max-width: 8.5in; margin: 0 auto; padding: 0 0.5in; }
-header { text-align: center; margin-bottom: 2em; padding: 2em 0; border-bottom: 2px solid #333; }
-h1 { font-size: 1.8em; margin: 0 0 0.25em; }
-h2 { font-size: 1.3em; color: #1a365d; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.3em; margin-top: 1.5em; }
-h3 { font-size: 1.1em; color: #2d3748; }
-h4 { font-size: 1em; color: #4a5568; }
-ul { margin: 0.5em 0; padding-left: 1.5em; }
-li { margin-bottom: 0.3em; }
-sup { font-size: 0.75em; color: #2b6cb0; }
-strong { color: #1a365d; }
-section { page-break-inside: avoid; margin-bottom: 2em; }
-@media print { section { page-break-inside: avoid; } }
+@page { size: A4; margin: 0.85in 0.72in; }
+:root {
+  --bone: #F4EFE6;
+  --paper: #FBF8F2;
+  --ink: #161413;
+  --stone: #928B7E;
+  --ochre: #B8862F;
+  --ochre-soft: #DEB870;
+  --sienna: #7A2E1F;
+  --line: #D7CCBA;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 8.5in;
+  background: var(--bone);
+  color: var(--ink);
+  font-family: "Geist", Arial, sans-serif;
+  font-size: 10.8pt;
+  line-height: 1.62;
+}
+header {
+  margin: 0 0 0.46in;
+  padding: 0 0 0.28in;
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow,
+.section-kicker {
+  color: var(--ochre);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7.5pt;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+h1 {
+  margin: 0.08in 0 0.06in;
+  font-size: 28pt;
+  line-height: 1.05;
+}
+header p {
+  margin: 0.12in 0 0;
+  color: var(--stone);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7.5pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+section {
+  page-break-inside: avoid;
+  margin: 0 0 0.42in;
+  padding-top: 0.22in;
+  border-top: 1px solid var(--line);
+}
+h2 {
+  margin: 0.06in 0 0.14in;
+  font-size: 18pt;
+  line-height: 1.18;
+}
+h3 {
+  margin: 0.2in 0 0.06in;
+  font-size: 13pt;
+}
+h4 {
+  margin: 0.16in 0 0.04in;
+  color: var(--sienna);
+  font-size: 11pt;
+}
+p {
+  margin: 0 0 0.12in;
+}
+ul {
+  margin: 0.04in 0 0.16in;
+  padding-left: 0.22in;
+}
+li {
+  margin-bottom: 0.05in;
+}
+strong {
+  color: var(--sienna);
+  font-weight: 600;
+}
+em {
+  color: var(--stone);
+  font-style: italic;
+}
+sup {
+  color: var(--ochre);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 6.8pt;
+  vertical-align: super;
+}
+table {
+  width: 100%;
+  margin: 0.16in 0 0.22in;
+  border-collapse: collapse;
+  page-break-inside: avoid;
+  font-size: 9.2pt;
+}
+th {
+  background: color-mix(in srgb, var(--ochre-soft) 42%, var(--paper));
+  color: var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7.4pt;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 0.08in 0.1in;
+  vertical-align: top;
+}
+tr:nth-child(even) td {
+  background: rgb(251 248 242 / 60%);
+}
+@media print {
+  section, table { page-break-inside: avoid; }
+}
 `.trim();
