@@ -1,0 +1,3329 @@
+{
+  "manifest": {
+    "runId": "iter-1",
+    "mode": "mock-current",
+    "gitSha": "b41f737627789bba39ae59d1a8bec762316f4efa",
+    "promptHash": "6666f62d49be",
+    "modelId": "mock-current",
+    "timestamp": "2026-05-18T03:12:02.310Z",
+    "latencyMs": 37,
+    "estimatedCostUsd": 0,
+    "scorecard": {
+      "actionTitleCompliance": {
+        "passRate": 0.8333333333333334,
+        "value": 0.8333333333333334
+      },
+      "citationDensity": {
+        "passRate": 0.9166666666666666,
+        "value": 0.9861111111111112
+      },
+      "sourceTierMix": {
+        "passRate": 1,
+        "value": 0.6666666666666665
+      },
+      "triangulation": {
+        "passRate": 1,
+        "value": 1
+      },
+      "hallucinationRate": {
+        "passRate": 1,
+        "value": 0
+      },
+      "completeness": {
+        "passRate": 1,
+        "value": 1
+      },
+      "narrativeCoherence": {
+        "passRate": 0,
+        "value": 0
+      },
+      "portability": {
+        "passRate": 1,
+        "value": 1
+      },
+      "voice": {
+        "passRate": 1,
+        "value": 1
+      },
+      "calibratedHumility": {
+        "passRate": 1,
+        "value": 1
+      },
+      "overallPassRate": 0,
+      "sectionsPassed": 0,
+      "sectionsTotal": 60
+    }
+  },
+  "fixtureResults": [
+    {
+      "fixture": "hvac-services-us",
+      "sectionVerdicts": [
+        {
+          "sectionNumber": 1,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 2,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": false,
+              "reasoning": "Title names topic."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Rewrite title as a finding."
+        },
+        {
+          "sectionNumber": 3,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 0.8333333333333334,
+              "pass": false
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": true,
+              "reasoning": "Top-down, bottom-up, and reconciliation present."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Add inline citations to substantive claims."
+        },
+        {
+          "sectionNumber": 4,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 5,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 6,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 7,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 8,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": false,
+              "reasoning": "Title names topic."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Rewrite title as a finding."
+        },
+        {
+          "sectionNumber": 9,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 10,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 11,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 12,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        }
+      ],
+      "overall": "fail"
+    },
+    {
+      "fixture": "behavioral-health-us",
+      "sectionVerdicts": [
+        {
+          "sectionNumber": 1,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 2,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": false,
+              "reasoning": "Title names topic."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Rewrite title as a finding."
+        },
+        {
+          "sectionNumber": 3,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 0.8333333333333334,
+              "pass": false
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": true,
+              "reasoning": "Top-down, bottom-up, and reconciliation present."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Add inline citations to substantive claims."
+        },
+        {
+          "sectionNumber": 4,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 5,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 6,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 7,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 8,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": false,
+              "reasoning": "Title names topic."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Rewrite title as a finding."
+        },
+        {
+          "sectionNumber": 9,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 10,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 11,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 12,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        }
+      ],
+      "overall": "fail"
+    },
+    {
+      "fixture": "mep-engineering-us",
+      "sectionVerdicts": [
+        {
+          "sectionNumber": 1,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 2,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": false,
+              "reasoning": "Title names topic."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Rewrite title as a finding."
+        },
+        {
+          "sectionNumber": 3,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 0.8333333333333334,
+              "pass": false
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": true,
+              "reasoning": "Top-down, bottom-up, and reconciliation present."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Add inline citations to substantive claims."
+        },
+        {
+          "sectionNumber": 4,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 5,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 6,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 7,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 8,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": false,
+              "reasoning": "Title names topic."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Rewrite title as a finding."
+        },
+        {
+          "sectionNumber": 9,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 10,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 11,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 12,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        }
+      ],
+      "overall": "fail"
+    },
+    {
+      "fixture": "industrial-distribution-us",
+      "sectionVerdicts": [
+        {
+          "sectionNumber": 1,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 2,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": false,
+              "reasoning": "Title names topic."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Rewrite title as a finding."
+        },
+        {
+          "sectionNumber": 3,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 0.8333333333333334,
+              "pass": false
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": true,
+              "reasoning": "Top-down, bottom-up, and reconciliation present."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Add inline citations to substantive claims."
+        },
+        {
+          "sectionNumber": 4,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 5,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 6,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 7,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 8,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": false,
+              "reasoning": "Title names topic."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Rewrite title as a finding."
+        },
+        {
+          "sectionNumber": 9,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 10,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 11,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 12,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        }
+      ],
+      "overall": "fail"
+    },
+    {
+      "fixture": "specialty-cdd-us",
+      "sectionVerdicts": [
+        {
+          "sectionNumber": 1,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 2,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": false,
+              "reasoning": "Title names topic."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Rewrite title as a finding."
+        },
+        {
+          "sectionNumber": 3,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 0.8333333333333334,
+              "pass": false
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": true,
+              "reasoning": "Top-down, bottom-up, and reconciliation present."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Add inline citations to substantive claims."
+        },
+        {
+          "sectionNumber": 4,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 5,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 6,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 7,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 8,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": false,
+              "reasoning": "Title names topic."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "Rewrite title as a finding."
+        },
+        {
+          "sectionNumber": 9,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 10,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 11,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        },
+        {
+          "sectionNumber": 12,
+          "scores": {
+            "actionTitleCompliance": {
+              "pass": true,
+              "reasoning": "Title states finding."
+            },
+            "citationDensity": {
+              "value": 1,
+              "pass": true
+            },
+            "sourceTierMix": {
+              "t1": 0.3333333333333333,
+              "t2": 0.3333333333333333,
+              "t3": 0.3333333333333333,
+              "pass": true
+            },
+            "triangulation": {
+              "pass": "n/a",
+              "reasoning": "Not Section 3."
+            },
+            "hallucinationRate": {
+              "value": 0,
+              "pass": true,
+              "failing_claims": []
+            },
+            "completeness": {
+              "pass": true,
+              "missing": []
+            },
+            "narrativeCoherence": {
+              "pass": false,
+              "reasoning": "Titles are topic-like or incoherent."
+            },
+            "portability": {
+              "pass": true,
+              "portable_assets": [
+                "table",
+                "player profile",
+                "value-chain stage"
+              ]
+            },
+            "voice": {
+              "pass": true,
+              "ai_tells": []
+            },
+            "calibratedHumility": {
+              "pass": true,
+              "reasoning": "Acknowledges proxy limits where data is sparse."
+            }
+          },
+          "overall": "fail",
+          "topFix": "No fix needed."
+        }
+      ],
+      "overall": "fail"
+    }
+  ]
+}

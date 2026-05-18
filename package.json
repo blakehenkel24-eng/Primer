@@ -9,6 +9,9 @@
     "lint": "next lint",
     "test": "vitest",
     "test:run": "vitest run",
+    "eval:sections:fixtures": "tsx tests/evals/section-drafting/make-fixtures.ts",
+    "eval:sections": "tsx tests/evals/section-drafting/run.ts",
+    "eval:sections:validate": "tsx tests/evals/section-drafting/validate.ts",
     "inngest:dev": "npx inngest-cli@latest dev"
   },
   "dependencies": {

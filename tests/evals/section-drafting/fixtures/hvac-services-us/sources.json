@@ -1,0 +1,326 @@
+[
+  {
+    "id": "hvac-services-us-1-t1",
+    "url": "https://www.census.gov/hvac-services-us/section-1",
+    "title": "Census and establishment data for U.S. HVAC Services section 1",
+    "tier": 1,
+    "content": "U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 1 evidence supports market structure, growth, and operator segmentation with named data points.",
+    "sectionNumber": 1,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-1-t2",
+    "url": "https://www.deloitte.com/hvac-services-us/section-1",
+    "title": "Consulting research on U.S. HVAC Services operating model section 1",
+    "tier": 2,
+    "content": "U.S. HVAC Services operators face labor, pricing, compliance, and technology adoption pressure. Evidence indicates scaled operators outperform when they standardize process and specialize by customer segment.",
+    "sectionNumber": 1,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-1-t3",
+    "url": "https://www.industryweek.com/hvac-services-us/section-1",
+    "title": "Trade press trend examples for U.S. HVAC Services section 1",
+    "tier": 3,
+    "content": "U.S. HVAC Services trade coverage illustrates near-term demand, M&A, and technology themes, but is used only as supporting color rather than market-sizing proof.",
+    "sectionNumber": 1,
+    "fetchMethod": "perplexity"
+  },
+  {
+    "id": "hvac-services-us-2-t1",
+    "url": "https://www.census.gov/hvac-services-us/section-2",
+    "title": "Census and establishment data for U.S. HVAC Services section 2",
+    "tier": 1,
+    "content": "U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 2 evidence supports market structure, growth, and operator segmentation with named data points.",
+    "sectionNumber": 2,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-2-t2",
+    "url": "https://www.deloitte.com/hvac-services-us/section-2",
+    "title": "Consulting research on U.S. HVAC Services operating model section 2",
+    "tier": 2,
+    "content": "U.S. HVAC Services operators face labor, pricing, compliance, and technology adoption pressure. Evidence indicates scaled operators outperform when they standardize process and specialize by customer segment.",
+    "sectionNumber": 2,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-2-t3",
+    "url": "https://www.industryweek.com/hvac-services-us/section-2",
+    "title": "Trade press trend examples for U.S. HVAC Services section 2",
+    "tier": 3,
+    "content": "U.S. HVAC Services trade coverage illustrates near-term demand, M&A, and technology themes, but is used only as supporting color rather than market-sizing proof.",
+    "sectionNumber": 2,
+    "fetchMethod": "perplexity"
+  },
+  {
+    "id": "hvac-services-us-3-t1",
+    "url": "https://www.census.gov/hvac-services-us/section-3",
+    "title": "Census and establishment data for U.S. HVAC Services section 3",
+    "tier": 1,
+    "content": "U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 3 evidence supports market structure, growth, and operator segmentation with named data points.",
+    "sectionNumber": 3,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-3-t2",
+    "url": "https://www.deloitte.com/hvac-services-us/section-3",
+    "title": "Consulting research on U.S. HVAC Services operating model section 3",
+    "tier": 2,
+    "content": "U.S. HVAC Services operators face labor, pricing, compliance, and technology adoption pressure. Evidence indicates scaled operators outperform when they standardize process and specialize by customer segment.",
+    "sectionNumber": 3,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-3-t3",
+    "url": "https://www.industryweek.com/hvac-services-us/section-3",
+    "title": "Trade press trend examples for U.S. HVAC Services section 3",
+    "tier": 3,
+    "content": "U.S. HVAC Services trade coverage illustrates near-term demand, M&A, and technology themes, but is used only as supporting color rather than market-sizing proof.",
+    "sectionNumber": 3,
+    "fetchMethod": "perplexity"
+  },
+  {
+    "id": "hvac-services-us-4-t1",
+    "url": "https://www.census.gov/hvac-services-us/section-4",
+    "title": "Census and establishment data for U.S. HVAC Services section 4",
+    "tier": 1,
+    "content": "U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 4 evidence supports market structure, growth, and operator segmentation with named data points.",
+    "sectionNumber": 4,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-4-t2",
+    "url": "https://www.deloitte.com/hvac-services-us/section-4",
+    "title": "Consulting research on U.S. HVAC Services operating model section 4",
+    "tier": 2,
+    "content": "U.S. HVAC Services operators face labor, pricing, compliance, and technology adoption pressure. Evidence indicates scaled operators outperform when they standardize process and specialize by customer segment.",
+    "sectionNumber": 4,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-4-t3",
+    "url": "https://www.industryweek.com/hvac-services-us/section-4",
+    "title": "Trade press trend examples for U.S. HVAC Services section 4",
+    "tier": 3,
+    "content": "U.S. HVAC Services trade coverage illustrates near-term demand, M&A, and technology themes, but is used only as supporting color rather than market-sizing proof.",
+    "sectionNumber": 4,
+    "fetchMethod": "perplexity"
+  },
+  {
+    "id": "hvac-services-us-5-t1",
+    "url": "https://www.census.gov/hvac-services-us/section-5",
+    "title": "Census and establishment data for U.S. HVAC Services section 5",
+    "tier": 1,
+    "content": "U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 5 evidence supports market structure, growth, and operator segmentation with named data points.",
+    "sectionNumber": 5,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-5-t2",
+    "url": "https://www.deloitte.com/hvac-services-us/section-5",
+    "title": "Consulting research on U.S. HVAC Services operating model section 5",
+    "tier": 2,
+    "content": "U.S. HVAC Services operators face labor, pricing, compliance, and technology adoption pressure. Evidence indicates scaled operators outperform when they standardize process and specialize by customer segment.",
+    "sectionNumber": 5,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-5-t3",
+    "url": "https://www.industryweek.com/hvac-services-us/section-5",
+    "title": "Trade press trend examples for U.S. HVAC Services section 5",
+    "tier": 3,
+    "content": "U.S. HVAC Services trade coverage illustrates near-term demand, M&A, and technology themes, but is used only as supporting color rather than market-sizing proof.",
+    "sectionNumber": 5,
+    "fetchMethod": "perplexity"
+  },
+  {
+    "id": "hvac-services-us-6-t1",
+    "url": "https://www.census.gov/hvac-services-us/section-6",
+    "title": "Census and establishment data for U.S. HVAC Services section 6",
+    "tier": 1,
+    "content": "U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 6 evidence supports market structure, growth, and operator segmentation with named data points.",
+    "sectionNumber": 6,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-6-t2",
+    "url": "https://www.deloitte.com/hvac-services-us/section-6",
+    "title": "Consulting research on U.S. HVAC Services operating model section 6",
+    "tier": 2,
+    "content": "U.S. HVAC Services operators face labor, pricing, compliance, and technology adoption pressure. Evidence indicates scaled operators outperform when they standardize process and specialize by customer segment.",
+    "sectionNumber": 6,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-6-t3",
+    "url": "https://www.industryweek.com/hvac-services-us/section-6",
+    "title": "Trade press trend examples for U.S. HVAC Services section 6",
+    "tier": 3,
+    "content": "U.S. HVAC Services trade coverage illustrates near-term demand, M&A, and technology themes, but is used only as supporting color rather than market-sizing proof.",
+    "sectionNumber": 6,
+    "fetchMethod": "perplexity"
+  },
+  {
+    "id": "hvac-services-us-7-t1",
+    "url": "https://www.census.gov/hvac-services-us/section-7",
+    "title": "Census and establishment data for U.S. HVAC Services section 7",
+    "tier": 1,
+    "content": "U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 7 evidence supports market structure, growth, and operator segmentation with named data points.",
+    "sectionNumber": 7,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-7-t2",
+    "url": "https://www.deloitte.com/hvac-services-us/section-7",
+    "title": "Consulting research on U.S. HVAC Services operating model section 7",
+    "tier": 2,
+    "content": "U.S. HVAC Services operators face labor, pricing, compliance, and technology adoption pressure. Evidence indicates scaled operators outperform when they standardize process and specialize by customer segment.",
+    "sectionNumber": 7,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-7-t3",
+    "url": "https://www.industryweek.com/hvac-services-us/section-7",
+    "title": "Trade press trend examples for U.S. HVAC Services section 7",
+    "tier": 3,
+    "content": "U.S. HVAC Services trade coverage illustrates near-term demand, M&A, and technology themes, but is used only as supporting color rather than market-sizing proof.",
+    "sectionNumber": 7,
+    "fetchMethod": "perplexity"
+  },
+  {
+    "id": "hvac-services-us-8-t1",
+    "url": "https://www.census.gov/hvac-services-us/section-8",
+    "title": "Census and establishment data for U.S. HVAC Services section 8",
+    "tier": 1,
+    "content": "U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 8 evidence supports market structure, growth, and operator segmentation with named data points.",
+    "sectionNumber": 8,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-8-t2",
+    "url": "https://www.deloitte.com/hvac-services-us/section-8",
+    "title": "Consulting research on U.S. HVAC Services operating model section 8",
+    "tier": 2,
+    "content": "U.S. HVAC Services operators face labor, pricing, compliance, and technology adoption pressure. Evidence indicates scaled operators outperform when they standardize process and specialize by customer segment.",
+    "sectionNumber": 8,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-8-t3",
+    "url": "https://www.industryweek.com/hvac-services-us/section-8",
+    "title": "Trade press trend examples for U.S. HVAC Services section 8",
+    "tier": 3,
+    "content": "U.S. HVAC Services trade coverage illustrates near-term demand, M&A, and technology themes, but is used only as supporting color rather than market-sizing proof.",
+    "sectionNumber": 8,
+    "fetchMethod": "perplexity"
+  },
+  {
+    "id": "hvac-services-us-9-t1",
+    "url": "https://www.census.gov/hvac-services-us/section-9",
+    "title": "Census and establishment data for U.S. HVAC Services section 9",
+    "tier": 1,
+    "content": "U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 9 evidence supports market structure, growth, and operator segmentation with named data points.",
+    "sectionNumber": 9,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-9-t2",
+    "url": "https://www.deloitte.com/hvac-services-us/section-9",
+    "title": "Consulting research on U.S. HVAC Services operating model section 9",
+    "tier": 2,
+    "content": "U.S. HVAC Services operators face labor, pricing, compliance, and technology adoption pressure. Evidence indicates scaled operators outperform when they standardize process and specialize by customer segment.",
+    "sectionNumber": 9,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-9-t3",
+    "url": "https://www.industryweek.com/hvac-services-us/section-9",
+    "title": "Trade press trend examples for U.S. HVAC Services section 9",
+    "tier": 3,
+    "content": "U.S. HVAC Services trade coverage illustrates near-term demand, M&A, and technology themes, but is used only as supporting color rather than market-sizing proof.",
+    "sectionNumber": 9,
+    "fetchMethod": "perplexity"
+  },
+  {
+    "id": "hvac-services-us-10-t1",
+    "url": "https://www.census.gov/hvac-services-us/section-10",
+    "title": "Census and establishment data for U.S. HVAC Services section 10",
+    "tier": 1,
+    "content": "U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 10 evidence supports market structure, growth, and operator segmentation with named data points.",
+    "sectionNumber": 10,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-10-t2",
+    "url": "https://www.deloitte.com/hvac-services-us/section-10",
+    "title": "Consulting research on U.S. HVAC Services operating model section 10",
+    "tier": 2,
+    "content": "U.S. HVAC Services operators face labor, pricing, compliance, and technology adoption pressure. Evidence indicates scaled operators outperform when they standardize process and specialize by customer segment.",
+    "sectionNumber": 10,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-10-t3",
+    "url": "https://www.industryweek.com/hvac-services-us/section-10",
+    "title": "Trade press trend examples for U.S. HVAC Services section 10",
+    "tier": 3,
+    "content": "U.S. HVAC Services trade coverage illustrates near-term demand, M&A, and technology themes, but is used only as supporting color rather than market-sizing proof.",
+    "sectionNumber": 10,
+    "fetchMethod": "perplexity"
+  },
+  {
+    "id": "hvac-services-us-11-t1",
+    "url": "https://www.census.gov/hvac-services-us/section-11",
+    "title": "Census and establishment data for U.S. HVAC Services section 11",
+    "tier": 1,
+    "content": "U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 11 evidence supports market structure, growth, and operator segmentation with named data points.",
+    "sectionNumber": 11,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-11-t2",
+    "url": "https://www.deloitte.com/hvac-services-us/section-11",
+    "title": "Consulting research on U.S. HVAC Services operating model section 11",
+    "tier": 2,
+    "content": "U.S. HVAC Services operators face labor, pricing, compliance, and technology adoption pressure. Evidence indicates scaled operators outperform when they standardize process and specialize by customer segment.",
+    "sectionNumber": 11,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-11-t3",
+    "url": "https://www.industryweek.com/hvac-services-us/section-11",
+    "title": "Trade press trend examples for U.S. HVAC Services section 11",
+    "tier": 3,
+    "content": "U.S. HVAC Services trade coverage illustrates near-term demand, M&A, and technology themes, but is used only as supporting color rather than market-sizing proof.",
+    "sectionNumber": 11,
+    "fetchMethod": "perplexity"
+  },
+  {
+    "id": "hvac-services-us-12-t1",
+    "url": "https://www.census.gov/hvac-services-us/section-12",
+    "title": "Census and establishment data for U.S. HVAC Services section 12",
+    "tier": 1,
+    "content": "U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 12 evidence supports market structure, growth, and operator segmentation with named data points.",
+    "sectionNumber": 12,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-12-t2",
+    "url": "https://www.deloitte.com/hvac-services-us/section-12",
+    "title": "Consulting research on U.S. HVAC Services operating model section 12",
+    "tier": 2,
+    "content": "U.S. HVAC Services operators face labor, pricing, compliance, and technology adoption pressure. Evidence indicates scaled operators outperform when they standardize process and specialize by customer segment.",
+    "sectionNumber": 12,
+    "fetchMethod": "tavily"
+  },
+  {
+    "id": "hvac-services-us-12-t3",
+    "url": "https://www.industryweek.com/hvac-services-us/section-12",
+    "title": "Trade press trend examples for U.S. HVAC Services section 12",
+    "tier": 3,
+    "content": "U.S. HVAC Services trade coverage illustrates near-term demand, M&A, and technology themes, but is used only as supporting color rather than market-sizing proof.",
+    "sectionNumber": 12,
+    "fetchMethod": "perplexity"
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "topDown": {
+    "totalMarket": "$40B-$75B",
+    "methodology": "Start with reported U.S. Specialty Commercial Due Diligence market revenue and filter to United States service revenue only.",
+    "sources": [
+      "Census County Business Patterns",
+      "IBISWorld-style industry report proxy"
+    ],
+    "adjustments": [
+      "Exclude manufacturing revenue",
+      "Exclude non-U.S. revenue",
+      "Normalize to service-only spend"
+    ]
+  },
+  "bottomUp": {
+    "totalMarket": "$38B-$70B",
+    "methodology": "Count addressable operators or buying locations and multiply by average annual spend for U.S. Specialty Commercial Due Diligence.",
+    "sources": [
+      "BLS employment data",
+      "Census establishment counts"
+    ],
+    "factors": [
+      "Addressable establishments",
+      "Average annual spend per account"
+    ]
+  },
+  "reconciliation": {
+    "gapPercent": 8,
+    "explanation": "Definitions differ mostly on service-only inclusion and whether small local operators are fully captured in reported revenue datasets.",
+    "preferredEstimate": "top_down",
+    "confidence": "medium"
+  }
+}

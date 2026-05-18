@@ -1,0 +1,29 @@
+{
+  "sectionNumber": 3,
+  "sectionType": "market_sizing",
+  "title": "U.S. Industrial Distribution market is best underwritten from reconciled top-down and bottom-up estimates",
+  "content": "Top-down sizing starts from $40B-$75B and applies scope filters tied to United States service revenue [1].\n\nBottom-up sizing uses $38B-$70B, built from countable operators and average spend proxies [2].\n\nReconciliation shows a 8% gap, so top_down is more defensible because Definitions differ mostly on service-only inclusion and whether small local operators are fully captured in reported revenue datasets. [3].\n\nCalibrated humility: private mid-market revenue remains thin, so exact share should be triangulated from disclosed filings, government counts, and sponsor deal disclosures [1].\n\n\n\n| Asset | Partner-ready use | Evidence |\n|---|---|---|\n| Margin pool | Shows where economics accrue | [1] |\n| Operator screen | Separates scaled winners from local generalists | [2] |",
+  "citations": [
+    {
+      "claimText": "U.S. Industrial Distribution section 3 claim 1",
+      "sourceUrl": "https://www.census.gov/industrial-distribution-us/section-3",
+      "sourceTitle": "Census and establishment data for U.S. Industrial Distribution section 3",
+      "tier": 1,
+      "footnoteNumber": 1
+    },
+    {
+      "claimText": "U.S. Industrial Distribution section 3 claim 2",
+      "sourceUrl": "https://www.deloitte.com/industrial-distribution-us/section-3",
+      "sourceTitle": "Consulting research on U.S. Industrial Distribution operating model section 3",
+      "tier": 2,
+      "footnoteNumber": 2
+    },
+    {
+      "claimText": "U.S. Industrial Distribution section 3 claim 3",
+      "sourceUrl": "https://www.industryweek.com/industrial-distribution-us/section-3",
+      "sourceTitle": "Trade press trend examples for U.S. Industrial Distribution section 3",
+      "tier": 3,
+      "footnoteNumber": 3
+    }
+  ]
+}

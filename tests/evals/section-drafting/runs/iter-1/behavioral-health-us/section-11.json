@@ -1,0 +1,29 @@
+{
+  "sectionNumber": 11,
+  "sectionType": "technology_disruption",
+  "title": "U.S. Behavioral Health Services technology shifts advantage toward operators that turn workflow data into utilization gains",
+  "content": "U.S. Behavioral Health Services section 11 points to a concrete operating conclusion for United States: durable demand matters less than execution quality when labor, compliance, and local density shape margins [1].\n\nTechnology and disruption analysis separates software, automation, AI workflow, and data visibility from vague digital-transformation claims [2].\n\nNamed source evidence supports the core claim, with Tier 1/2 data used for market structure and Tier 3 material reserved for trend color [2].\n\nThe buyer implication is practical: underwrite operators that can prove repeat demand, disciplined pricing, local management depth, and clean compliance controls [3].\n\nCalibrated humility: where company-level revenue disclosure is sparse, use branch counts, employment data, filings, and deal disclosures as proxies rather than fabricated precision [1].\n\n\n\n| Asset | Partner-ready use | Evidence |\n|---|---|---|\n| Margin pool | Shows where economics accrue | [1] |\n| Operator screen | Separates scaled winners from local generalists | [2] |",
+  "citations": [
+    {
+      "claimText": "U.S. Behavioral Health Services section 11 claim 1",
+      "sourceUrl": "https://www.census.gov/behavioral-health-us/section-11",
+      "sourceTitle": "Census and establishment data for U.S. Behavioral Health Services section 11",
+      "tier": 1,
+      "footnoteNumber": 1
+    },
+    {
+      "claimText": "U.S. Behavioral Health Services section 11 claim 2",
+      "sourceUrl": "https://www.deloitte.com/behavioral-health-us/section-11",
+      "sourceTitle": "Consulting research on U.S. Behavioral Health Services operating model section 11",
+      "tier": 2,
+      "footnoteNumber": 2
+    },
+    {
+      "claimText": "U.S. Behavioral Health Services section 11 claim 3",
+      "sourceUrl": "https://www.industryweek.com/behavioral-health-us/section-11",
+      "sourceTitle": "Trade press trend examples for U.S. Behavioral Health Services section 11",
+      "tier": 3,
+      "footnoteNumber": 3
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "sectionNumber": 6,
+  "sectionType": "porters_five_forces",
+  "title": "Porter's Five Forces",
+  "content": "U.S. HVAC Services has several important dynamics in United States. The market has demand, competitive activity, and operational complexity [1].\n\nKey players include incumbents, regional specialists, and private operators. The sector is growing rapidly and may suggest attractive investment opportunities.\n\nSource context: U.S. HVAC Services has measurable establishment, employment, and revenue proxies in public datasets. Section 6 evidence supports market structure, growth, and operator segmentation with named data points. [1].",
+  "citations": [
+    {
+      "claimText": "U.S. HVAC Services section 6 claim 1",
+      "sourceUrl": "https://www.census.gov/hvac-services-us/section-6",
+      "sourceTitle": "Census and establishment data for U.S. HVAC Services section 6",
+      "tier": 1,
+      "footnoteNumber": 1
+    },
+    {
+      "claimText": "U.S. HVAC Services section 6 claim 2",
+      "sourceUrl": "https://www.deloitte.com/hvac-services-us/section-6",
+      "sourceTitle": "Consulting research on U.S. HVAC Services operating model section 6",
+      "tier": 2,
+      "footnoteNumber": 2
+    },
+    {
+      "claimText": "U.S. HVAC Services section 6 claim 3",
+      "sourceUrl": "https://www.industryweek.com/hvac-services-us/section-6",
+      "sourceTitle": "Trade press trend examples for U.S. HVAC Services section 6",
+      "tier": 3,
+      "footnoteNumber": 3
+    }
+  ]
+}

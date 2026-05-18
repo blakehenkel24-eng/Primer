@@ -1,0 +1,29 @@
+{
+  "sectionNumber": 5,
+  "sectionType": "value_chain",
+  "title": "Value Chain",
+  "content": "U.S. Specialty Commercial Due Diligence has several important dynamics in United States. The market has demand, competitive activity, and operational complexity [1].\n\nKey players include incumbents, regional specialists, and private operators. The sector is growing rapidly and may suggest attractive investment opportunities.\n\nSource context: U.S. Specialty Commercial Due Diligence has measurable establishment, employment, and revenue proxies in public datasets. Section 5 evidence supports market structure, growth, and operator segmentation with named data points. [1].",
+  "citations": [
+    {
+      "claimText": "U.S. Specialty Commercial Due Diligence section 5 claim 1",
+      "sourceUrl": "https://www.census.gov/specialty-cdd-us/section-5",
+      "sourceTitle": "Census and establishment data for U.S. Specialty Commercial Due Diligence section 5",
+      "tier": 1,
+      "footnoteNumber": 1
+    },
+    {
+      "claimText": "U.S. Specialty Commercial Due Diligence section 5 claim 2",
+      "sourceUrl": "https://www.deloitte.com/specialty-cdd-us/section-5",
+      "sourceTitle": "Consulting research on U.S. Specialty Commercial Due Diligence operating model section 5",
+      "tier": 2,
+      "footnoteNumber": 2
+    },
+    {
+      "claimText": "U.S. Specialty Commercial Due Diligence section 5 claim 3",
+      "sourceUrl": "https://www.industryweek.com/specialty-cdd-us/section-5",
+      "sourceTitle": "Trade press trend examples for U.S. Specialty Commercial Due Diligence section 5",
+      "tier": 3,
+      "footnoteNumber": 3
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "runId": "baseline",
+  "mode": "mock-baseline",
+  "gitSha": "b41f737627789bba39ae59d1a8bec762316f4efa",
+  "promptHash": "6666f62d49be",
+  "modelId": "mock-baseline",
+  "timestamp": "2026-05-18T03:12:01.851Z",
+  "latencyMs": 35,
+  "estimatedCostUsd": 0,
+  "scorecard": {
+    "actionTitleCompliance": {
+      "passRate": 0,
+      "value": 0
+    },
+    "citationDensity": {
+      "passRate": 0,
+      "value": 0.329047619047619
+    },
+    "sourceTierMix": {
+      "passRate": 1,
+      "value": 0.6666666666666665
+    },
+    "triangulation": {
+      "passRate": 0.9166666666666666,
+      "value": 0.9166666666666666
+    },
+    "hallucinationRate": {
+      "passRate": 1,
+      "value": 0
+    },
+    "completeness": {
+      "passRate": 0.25,
+      "value": 0.25
+    },
+    "narrativeCoherence": {
+      "passRate": 0,
+      "value": 0
+    },
+    "portability": {
+      "passRate": 0.9166666666666666,
+      "value": 0.9166666666666666
+    },
+    "voice": {
+      "passRate": 0,
+      "value": 0
+    },
+    "calibratedHumility": {
+      "passRate": 0,
+      "value": 0
+    },
+    "overallPassRate": 0,
+    "sectionsPassed": 0,
+    "sectionsTotal": 60
+  }
+}

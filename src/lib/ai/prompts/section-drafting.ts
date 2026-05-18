@@ -17,6 +17,57 @@ ABSOLUTE REQUIREMENTS:
 
 6. SECTION-SPECIFIC DEPTH: Each section must answer the board-level "so what": what changed, why it matters, who benefits, who is pressured, and what implication a buyer/operator should draw.`;
 
+const ACTION_TITLE_EXAMPLES: Record<number, { wrong: string; right: string }> = {
+  1: {
+    wrong: "Executive Summary",
+    right: "Demand is durable, but labor scarcity makes margin execution the underwriting swing factor",
+  },
+  2: {
+    wrong: "Industry Definition",
+    right: "Scope should include recurring service revenue and exclude manufacturing-led equipment sales",
+  },
+  3: {
+    wrong: "Market Sizing",
+    right: "U.S. HVAC services market is $122B, growing 4.8% CAGR through 2028",
+  },
+  4: {
+    wrong: "Market Growth",
+    right: "Replacement demand and regulatory retrofit cycles keep growth positive despite housing volatility",
+  },
+  5: {
+    wrong: "Value Chain",
+    right: "Margin pools concentrate where scarce technical labor meets urgent customer demand",
+  },
+  6: {
+    wrong: "Porter's Five Forces",
+    right: "Supplier and labor constraints cap attractiveness despite favorable buyer demand",
+  },
+  7: {
+    wrong: "Competitive Landscape",
+    right: "Fragmentation leaves room for scaled operators to compound share through local density",
+  },
+  8: {
+    wrong: "Key Players",
+    right: "Leaders win through route density, specialization, and repeatable branch playbooks",
+  },
+  9: {
+    wrong: "M&A Activity",
+    right: "Sponsor-backed consolidation remains active where route density unlocks margin leverage",
+  },
+  10: {
+    wrong: "Regulatory Environment",
+    right: "Compliance burden rewards operators with disciplined controls and documented workflows",
+  },
+  11: {
+    wrong: "Technology & Disruption",
+    right: "Workflow software shifts advantage toward operators that can convert data into utilization gains",
+  },
+  12: {
+    wrong: "Outlook",
+    right: "Outlook favors disciplined consolidators over broad market beta",
+  },
+};
+
 export function buildSectionDraftingPrompt(input: {
   sectionNumber: number;
   sectionType: string;
@@ -53,10 +104,17 @@ export function buildSectionDraftingPrompt(input: {
 
 Section 3 must explicitly cover top-down, bottom-up, and reconciliation logic. Use the source list below for inline [N] citations and cite every number.`
       : "";
+  const titleExample = ACTION_TITLE_EXAMPLES[input.sectionNumber];
+  const actionTitleExample = titleExample
+    ? `\nAction-title example for this section:
+WRONG: "${titleExample.wrong}"
+RIGHT: "${titleExample.right}"`
+    : "";
 
   return `Write Section ${input.sectionNumber} (${input.sectionType}) for ${input.industry} (${input.geography}).
 ${priorContext}
 ${marketSizingContext}
+${actionTitleExample}
 
 Sources (cite with [N]):
 ${sourceBlock}

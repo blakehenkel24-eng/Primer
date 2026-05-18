@@ -9,7 +9,7 @@ const CitationSchema = z.object({
 });
 
 const actionTitleRegex =
-  /(\d|is|are|was|were|has|have|will|grew|grows|growing|declined|declining|reaches|reached|reaching|dominates|dominating|leads|leading|accounts|represents|drives|driving|remains|emerges|emerging|faces|facing|exceeds|totals|generates|captures|accelerates|slows|contracts|expands|consolidates|disrupts|threatens|enables|requires|prevents|creates|reduces|increases)/i;
+  /(\d|\b(is|are|was|were|has|have|will|grew|grows|growing|declined|declining|reaches|reached|reaching|dominates|dominating|leads|leading|accounts|represents|drives|driving|remains|emerges|emerging|faces|facing|exceeds|totals|generates|captures|accelerates|slows|contracts|expands|consolidates|concentrates|favors|caps|shifts|rewards|disrupts|threatens|enables|requires|prevents|creates|reduces|increases)\b)/i;
 
 export const SectionDraftSchema = z.object({
   sectionNumber: z.number().min(1).max(12),

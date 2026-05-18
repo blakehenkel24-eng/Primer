@@ -1,0 +1,694 @@
+{
+  "fixture": "specialty-cdd-us",
+  "sectionVerdicts": [
+    {
+      "sectionNumber": 1,
+      "scores": {
+        "actionTitleCompliance": {
+          "pass": false,
+          "reasoning": "Title names topic."
+        },
+        "citationDensity": {
+          "value": 0.2857142857142857,
+          "pass": false
+        },
+        "sourceTierMix": {
+          "t1": 0.3333333333333333,
+          "t2": 0.3333333333333333,
+          "t3": 0.3333333333333333,
+          "pass": true
+        },
+        "triangulation": {
+          "pass": "n/a",
+          "reasoning": "Not Section 3."
+        },
+        "hallucinationRate": {
+          "value": 0,
+          "pass": true,
+          "failing_claims": []
+        },
+        "completeness": {
+          "pass": false,
+          "missing": [
+            "findings"
+          ]
+        },
+        "narrativeCoherence": {
+          "pass": false,
+          "reasoning": "Titles are topic-like or incoherent."
+        },
+        "portability": {
+          "pass": true,
+          "portable_assets": [
+            "player profile"
+          ]
+        },
+        "voice": {
+          "pass": false,
+          "ai_tells": [
+            "growing rapidly",
+            "key players include",
+            "may suggest"
+          ]
+        },
+        "calibratedHumility": {
+          "pass": false,
+          "reasoning": "Does not explain uncertainty or proxies."
+        }
+      },
+      "overall": "fail",
+      "topFix": "Rewrite title as a finding."
+    },
+    {
+      "sectionNumber": 2,
+      "scores": {
+        "actionTitleCompliance": {
+          "pass": false,
+          "reasoning": "Title names topic."
+        },
+        "citationDensity": {
+          "value": 0.2857142857142857,
+          "pass": false
+        },
+        "sourceTierMix": {
+          "t1": 0.3333333333333333,
+          "t2": 0.3333333333333333,
+          "t3": 0.3333333333333333,
+          "pass": true
+        },
+        "triangulation": {
+          "pass": "n/a",
+          "reasoning": "Not Section 3."
+        },
+        "hallucinationRate": {
+          "value": 0,
+          "pass": true,
+          "failing_claims": []
+        },
+        "completeness": {
+          "pass": false,
+          "missing": [
+            "scope"
+          ]
+        },
+        "narrativeCoherence": {
+          "pass": false,
+          "reasoning": "Titles are topic-like or incoherent."
+        },
+        "portability": {
+          "pass": true,
+          "portable_assets": [
+            "player profile"
+          ]
+        },
+        "voice": {
+          "pass": false,
+          "ai_tells": [
+            "growing rapidly",
+            "key players include",
+            "may suggest"
+          ]
+        },
+        "calibratedHumility": {
+          "pass": false,
+          "reasoning": "Does not explain uncertainty or proxies."
+        }
+      },
+      "overall": "fail",
+      "topFix": "Rewrite title as a finding."
+    },
+    {
+      "sectionNumber": 3,
+      "scores": {
+        "actionTitleCompliance": {
+          "pass": false,
+          "reasoning": "Title names topic."
+        },
+        "citationDensity": {
+          "value": 0.3333333333333333,
+          "pass": false
+        },
+        "sourceTierMix": {
+          "t1": 0.3333333333333333,
+          "t2": 0.3333333333333333,
+          "t3": 0.3333333333333333,
+          "pass": true
+        },
+        "triangulation": {
+          "pass": false,
+          "reasoning": "Missing sizing triangulation."
+        },
+        "hallucinationRate": {
+          "value": 0,
+          "pass": true,
+          "failing_claims": []
+        },
+        "completeness": {
+          "pass": false,
+          "missing": [
+            "triangulation"
+          ]
+        },
+        "narrativeCoherence": {
+          "pass": false,
+          "reasoning": "Titles are topic-like or incoherent."
+        },
+        "portability": {
+          "pass": false,
+          "portable_assets": []
+        },
+        "voice": {
+          "pass": false,
+          "ai_tells": [
+            "growing rapidly",
+            "key players include",
+            "may suggest"
+          ]
+        },
+        "calibratedHumility": {
+          "pass": false,
+          "reasoning": "Does not explain uncertainty or proxies."
+        }
+      },
+      "overall": "fail",
+      "topFix": "Rewrite title as a finding."
+    },
+    {
+      "sectionNumber": 4,
+      "scores": {
+        "actionTitleCompliance": {
+          "pass": false,
+          "reasoning": "Title names topic."
+        },
+        "citationDensity": {
+          "value": 0.2857142857142857,
+          "pass": false
+        },
+        "sourceTierMix": {
+          "t1": 0.3333333333333333,
+          "t2": 0.3333333333333333,
+          "t3": 0.3333333333333333,
+          "pass": true
+        },
+        "triangulation": {
+          "pass": "n/a",
+          "reasoning": "Not Section 3."
+        },
+        "hallucinationRate": {
+          "value": 0,
+          "pass": true,
+          "failing_claims": []
+        },
+        "completeness": {
+          "pass": true,
+          "missing": []
+        },
+        "narrativeCoherence": {
+          "pass": false,
+          "reasoning": "Titles are topic-like or incoherent."
+        },
+        "portability": {
+          "pass": true,
+          "portable_assets": [
+            "player profile"
+          ]
+        },
+        "voice": {
+          "pass": false,
+          "ai_tells": [
+            "growing rapidly",
+            "key players include",
+            "may suggest"
+          ]
+        },
+        "calibratedHumility": {
+          "pass": false,
+          "reasoning": "Does not explain uncertainty or proxies."
+        }
+      },
+      "overall": "fail",
+      "topFix": "Rewrite title as a finding."
+    },
+    {
+      "sectionNumber": 5,
+      "scores": {
+        "actionTitleCompliance": {
+          "pass": false,
+          "reasoning": "Title names topic."
+        },
+        "citationDensity": {
+          "value": 0.2857142857142857,
+          "pass": false
+        },
+        "sourceTierMix": {
+          "t1": 0.3333333333333333,
+          "t2": 0.3333333333333333,
+          "t3": 0.3333333333333333,
+          "pass": true
+        },
+        "triangulation": {
+          "pass": "n/a",
+          "reasoning": "Not Section 3."
+        },
+        "hallucinationRate": {
+          "value": 0,
+          "pass": true,
+          "failing_claims": []
+        },
+        "completeness": {
+          "pass": false,
+          "missing": [
+            "value chain"
+          ]
+        },
+        "narrativeCoherence": {
+          "pass": false,
+          "reasoning": "Titles are topic-like or incoherent."
+        },
+        "portability": {
+          "pass": true,
+          "portable_assets": [
+            "player profile"
+          ]
+        },
+        "voice": {
+          "pass": false,
+          "ai_tells": [
+            "growing rapidly",
+            "key players include",
+            "may suggest"
+          ]
+        },
+        "calibratedHumility": {
+          "pass": false,
+          "reasoning": "Does not explain uncertainty or proxies."
+        }
+      },
+      "overall": "fail",
+      "topFix": "Rewrite title as a finding."
+    },
+    {
+      "sectionNumber": 6,
+      "scores": {
+        "actionTitleCompliance": {
+          "pass": false,
+          "reasoning": "Title names topic."
+        },
+        "citationDensity": {
+          "value": 0.2857142857142857,
+          "pass": false
+        },
+        "sourceTierMix": {
+          "t1": 0.3333333333333333,
+          "t2": 0.3333333333333333,
+          "t3": 0.3333333333333333,
+          "pass": true
+        },
+        "triangulation": {
+          "pass": "n/a",
+          "reasoning": "Not Section 3."
+        },
+        "hallucinationRate": {
+          "value": 0,
+          "pass": true,
+          "failing_claims": []
+        },
+        "completeness": {
+          "pass": false,
+          "missing": [
+            "five forces"
+          ]
+        },
+        "narrativeCoherence": {
+          "pass": false,
+          "reasoning": "Titles are topic-like or incoherent."
+        },
+        "portability": {
+          "pass": true,
+          "portable_assets": [
+            "player profile"
+          ]
+        },
+        "voice": {
+          "pass": false,
+          "ai_tells": [
+            "growing rapidly",
+            "key players include",
+            "may suggest"
+          ]
+        },
+        "calibratedHumility": {
+          "pass": false,
+          "reasoning": "Does not explain uncertainty or proxies."
+        }
+      },
+      "overall": "fail",
+      "topFix": "Rewrite title as a finding."
+    },
+    {
+      "sectionNumber": 7,
+      "scores": {
+        "actionTitleCompliance": {
+          "pass": false,
+          "reasoning": "Title names topic."
+        },
+        "citationDensity": {
+          "value": 0.2857142857142857,
+          "pass": false
+        },
+        "sourceTierMix": {
+          "t1": 0.3333333333333333,
+          "t2": 0.3333333333333333,
+          "t3": 0.3333333333333333,
+          "pass": true
+        },
+        "triangulation": {
+          "pass": "n/a",
+          "reasoning": "Not Section 3."
+        },
+        "hallucinationRate": {
+          "value": 0,
+          "pass": true,
+          "failing_claims": []
+        },
+        "completeness": {
+          "pass": false,
+          "missing": [
+            "landscape"
+          ]
+        },
+        "narrativeCoherence": {
+          "pass": false,
+          "reasoning": "Titles are topic-like or incoherent."
+        },
+        "portability": {
+          "pass": true,
+          "portable_assets": [
+            "player profile"
+          ]
+        },
+        "voice": {
+          "pass": false,
+          "ai_tells": [
+            "growing rapidly",
+            "key players include",
+            "may suggest"
+          ]
+        },
+        "calibratedHumility": {
+          "pass": false,
+          "reasoning": "Does not explain uncertainty or proxies."
+        }
+      },
+      "overall": "fail",
+      "topFix": "Rewrite title as a finding."
+    },
+    {
+      "sectionNumber": 8,
+      "scores": {
+        "actionTitleCompliance": {
+          "pass": false,
+          "reasoning": "Title names topic."
+        },
+        "citationDensity": {
+          "value": 0.2857142857142857,
+          "pass": false
+        },
+        "sourceTierMix": {
+          "t1": 0.3333333333333333,
+          "t2": 0.3333333333333333,
+          "t3": 0.3333333333333333,
+          "pass": true
+        },
+        "triangulation": {
+          "pass": "n/a",
+          "reasoning": "Not Section 3."
+        },
+        "hallucinationRate": {
+          "value": 0,
+          "pass": true,
+          "failing_claims": []
+        },
+        "completeness": {
+          "pass": true,
+          "missing": []
+        },
+        "narrativeCoherence": {
+          "pass": false,
+          "reasoning": "Titles are topic-like or incoherent."
+        },
+        "portability": {
+          "pass": true,
+          "portable_assets": [
+            "player profile"
+          ]
+        },
+        "voice": {
+          "pass": false,
+          "ai_tells": [
+            "growing rapidly",
+            "key players include",
+            "may suggest"
+          ]
+        },
+        "calibratedHumility": {
+          "pass": false,
+          "reasoning": "Does not explain uncertainty or proxies."
+        }
+      },
+      "overall": "fail",
+      "topFix": "Rewrite title as a finding."
+    },
+    {
+      "sectionNumber": 9,
+      "scores": {
+        "actionTitleCompliance": {
+          "pass": false,
+          "reasoning": "Title names topic."
+        },
+        "citationDensity": {
+          "value": 0.2857142857142857,
+          "pass": false
+        },
+        "sourceTierMix": {
+          "t1": 0.3333333333333333,
+          "t2": 0.3333333333333333,
+          "t3": 0.3333333333333333,
+          "pass": true
+        },
+        "triangulation": {
+          "pass": "n/a",
+          "reasoning": "Not Section 3."
+        },
+        "hallucinationRate": {
+          "value": 0,
+          "pass": true,
+          "failing_claims": []
+        },
+        "completeness": {
+          "pass": false,
+          "missing": [
+            "M&A"
+          ]
+        },
+        "narrativeCoherence": {
+          "pass": false,
+          "reasoning": "Titles are topic-like or incoherent."
+        },
+        "portability": {
+          "pass": true,
+          "portable_assets": [
+            "player profile"
+          ]
+        },
+        "voice": {
+          "pass": false,
+          "ai_tells": [
+            "growing rapidly",
+            "key players include",
+            "may suggest"
+          ]
+        },
+        "calibratedHumility": {
+          "pass": false,
+          "reasoning": "Does not explain uncertainty or proxies."
+        }
+      },
+      "overall": "fail",
+      "topFix": "Rewrite title as a finding."
+    },
+    {
+      "sectionNumber": 10,
+      "scores": {
+        "actionTitleCompliance": {
+          "pass": false,
+          "reasoning": "Title names topic."
+        },
+        "citationDensity": {
+          "value": 0.2857142857142857,
+          "pass": false
+        },
+        "sourceTierMix": {
+          "t1": 0.3333333333333333,
+          "t2": 0.3333333333333333,
+          "t3": 0.3333333333333333,
+          "pass": true
+        },
+        "triangulation": {
+          "pass": "n/a",
+          "reasoning": "Not Section 3."
+        },
+        "hallucinationRate": {
+          "value": 0,
+          "pass": true,
+          "failing_claims": []
+        },
+        "completeness": {
+          "pass": true,
+          "missing": []
+        },
+        "narrativeCoherence": {
+          "pass": false,
+          "reasoning": "Titles are topic-like or incoherent."
+        },
+        "portability": {
+          "pass": true,
+          "portable_assets": [
+            "player profile"
+          ]
+        },
+        "voice": {
+          "pass": false,
+          "ai_tells": [
+            "growing rapidly",
+            "key players include",
+            "may suggest"
+          ]
+        },
+        "calibratedHumility": {
+          "pass": false,
+          "reasoning": "Does not explain uncertainty or proxies."
+        }
+      },
+      "overall": "fail",
+      "topFix": "Rewrite title as a finding."
+    },
+    {
+      "sectionNumber": 11,
+      "scores": {
+        "actionTitleCompliance": {
+          "pass": false,
+          "reasoning": "Title names topic."
+        },
+        "citationDensity": {
+          "value": 0.2857142857142857,
+          "pass": false
+        },
+        "sourceTierMix": {
+          "t1": 0.3333333333333333,
+          "t2": 0.3333333333333333,
+          "t3": 0.3333333333333333,
+          "pass": true
+        },
+        "triangulation": {
+          "pass": "n/a",
+          "reasoning": "Not Section 3."
+        },
+        "hallucinationRate": {
+          "value": 0,
+          "pass": true,
+          "failing_claims": []
+        },
+        "completeness": {
+          "pass": false,
+          "missing": [
+            "technology"
+          ]
+        },
+        "narrativeCoherence": {
+          "pass": false,
+          "reasoning": "Titles are topic-like or incoherent."
+        },
+        "portability": {
+          "pass": true,
+          "portable_assets": [
+            "player profile"
+          ]
+        },
+        "voice": {
+          "pass": false,
+          "ai_tells": [
+            "growing rapidly",
+            "key players include",
+            "may suggest"
+          ]
+        },
+        "calibratedHumility": {
+          "pass": false,
+          "reasoning": "Does not explain uncertainty or proxies."
+        }
+      },
+      "overall": "fail",
+      "topFix": "Rewrite title as a finding."
+    },
+    {
+      "sectionNumber": 12,
+      "scores": {
+        "actionTitleCompliance": {
+          "pass": false,
+          "reasoning": "Title names topic."
+        },
+        "citationDensity": {
+          "value": 0.2857142857142857,
+          "pass": false
+        },
+        "sourceTierMix": {
+          "t1": 0.3333333333333333,
+          "t2": 0.3333333333333333,
+          "t3": 0.3333333333333333,
+          "pass": true
+        },
+        "triangulation": {
+          "pass": "n/a",
+          "reasoning": "Not Section 3."
+        },
+        "hallucinationRate": {
+          "value": 0,
+          "pass": true,
+          "failing_claims": []
+        },
+        "completeness": {
+          "pass": false,
+          "missing": [
+            "outlook"
+          ]
+        },
+        "narrativeCoherence": {
+          "pass": false,
+          "reasoning": "Titles are topic-like or incoherent."
+        },
+        "portability": {
+          "pass": true,
+          "portable_assets": [
+            "player profile"
+          ]
+        },
+        "voice": {
+          "pass": false,
+          "ai_tells": [
+            "growing rapidly",
+            "key players include",
+            "may suggest"
+          ]
+        },
+        "calibratedHumility": {
+          "pass": false,
+          "reasoning": "Does not explain uncertainty or proxies."
+        }
+      },
+      "overall": "fail",
+      "topFix": "Rewrite title as a finding."
+    }
+  ],
+  "overall": "fail"
+}
