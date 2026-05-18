@@ -30,6 +30,9 @@ export const SectionDraftSchema = z.object({
   title: z.string().min(10),
   content: z.string().min(100),
   citations: z.array(CitationSchema).optional().default([]),
+}).refine((section) => actionTitleRegex.test(section.title), {
+  path: ["title"],
+  message: "Title must state a finding, not just name the section topic",
 });
 
 export type SectionDraft = z.infer<typeof SectionDraftSchema>;

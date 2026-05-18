@@ -114,13 +114,19 @@ export async function queryPerplexity(query: string): Promise<PerplexityResult> 
 
 export async function batchQueryPerplexity(queries: string[]): Promise<Map<string, PerplexityResult>> {
   const results = new Map<string, PerplexityResult>();
-  for (const query of queries) {
-    try {
-      results.set(query, await queryPerplexity(query));
-    } catch {
+
+  const settled = await Promise.allSettled(
+    queries.map((query) => queryPerplexity(query))
+  );
+
+  settled.forEach((outcome, index) => {
+    const query = queries[index];
+    if (outcome.status === "fulfilled") {
+      results.set(query, outcome.value);
+    } else {
       results.set(query, { answer: "", citations: [] });
     }
-    await new Promise((r) => setTimeout(r, 50));
-  }
+  });
+
   return results;
 }

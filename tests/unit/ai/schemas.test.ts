@@ -1,9 +1,25 @@
 import { describe, it, expect } from "vitest";
 import { ScopeOutputSchema } from "@/lib/ai/schemas/scope";
 import { ResearchPlanSchema } from "@/lib/ai/schemas/research-plan";
+import { ScopeAndPlanSchema } from "@/lib/ai/schemas/scope-and-plan";
 import { SectionDraftSchema } from "@/lib/ai/schemas/section";
 import { MarketSizingSchema } from "@/lib/ai/schemas/market-sizing";
 import { QualityReportSchema } from "@/lib/ai/schemas/quality-report";
+
+const sectionTypes = [
+  "executive_summary",
+  "industry_definition",
+  "market_sizing",
+  "market_growth",
+  "value_chain",
+  "porters_five_forces",
+  "competitive_landscape",
+  "key_players",
+  "ma_activity",
+  "regulatory",
+  "technology_disruption",
+  "outlook",
+];
 
 describe("ScopeOutputSchema", () => {
   it("validates a well-formed scope output", () => {
@@ -113,7 +129,7 @@ describe("ResearchPlanSchema", () => {
   it("validates a complete research plan", () => {
     const sections = Array.from({ length: 12 }, (_, i) => ({
       sectionNumber: i + 1,
-      sectionType: "section_" + (i + 1),
+      sectionType: sectionTypes[i],
       queries: [
         { query: "test query one for section", intent: "find market data", preferredSources: ["IBISWorld"] },
         { query: "test query two for section", intent: "find growth data", preferredSources: ["BLS"] },
@@ -122,5 +138,48 @@ describe("ResearchPlanSchema", () => {
     }));
     const valid = { sections, totalQueries: 36, estimatedSourceCount: 100 };
     expect(ResearchPlanSchema.safeParse(valid).success).toBe(true);
+  });
+
+  it("rejects incomplete research plans", () => {
+    const sections = Array.from({ length: 11 }, (_, i) => ({
+      sectionNumber: i + 1,
+      sectionType: sectionTypes[i],
+      queries: [
+        { query: "test query one for section", intent: "find market data", preferredSources: ["IBISWorld"] },
+        { query: "test query two for section", intent: "find growth data", preferredSources: ["BLS"] },
+        { query: "test query three for section", intent: "find competitor data", preferredSources: ["SEC"] },
+      ],
+    }));
+
+    expect(ResearchPlanSchema.safeParse({ sections }).success).toBe(false);
+  });
+});
+
+describe("ScopeAndPlanSchema", () => {
+  it("requires all 12 primer sections", () => {
+    const sections = Array.from({ length: 12 }, (_, i) => ({
+      sectionNumber: i + 1,
+      sectionType: sectionTypes[i],
+      queries: [
+        { query: "test query one for section", intent: "find market data", preferredSources: ["IBISWorld"] },
+        { query: "test query two for section", intent: "find growth data", preferredSources: ["BLS"] },
+        { query: "test query three for section", intent: "find competitor data", preferredSources: ["SEC"] },
+      ],
+    }));
+
+    const valid = {
+      industry: "U.S. HVAC Services",
+      geography: "United States",
+      naicsCodes: ["238220"],
+      subSegments: ["Residential HVAC", "Commercial HVAC"],
+      inScope: ["Installation", "Maintenance"],
+      outOfScope: ["Equipment Manufacturing"],
+      estimatedMarketSize: "$122B",
+      keySearchTerms: ["HVAC services market size", "HVAC industry trends", "HVAC contractors US"],
+      sections,
+    };
+
+    expect(ScopeAndPlanSchema.safeParse(valid).success).toBe(true);
+    expect(ScopeAndPlanSchema.safeParse({ ...valid, sections: sections.slice(0, 11) }).success).toBe(false);
   });
 });

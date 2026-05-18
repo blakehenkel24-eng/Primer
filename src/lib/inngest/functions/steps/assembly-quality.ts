@@ -25,6 +25,12 @@ export async function runAssemblyAndQualityCheck(
   sources: GatheredSource[]
 ): Promise<AssemblyResult> {
   const allContent = sections.map((s) => s.content).join("\n");
+  const marketSizingContent =
+    sections.find((s) => s.sectionNumber === 3)?.content ?? "";
+  const triangulationComplete =
+    /top[-\s]?down/i.test(marketSizingContent) &&
+    /bottom[-\s]?up/i.test(marketSizingContent) &&
+    /reconciliation|reconcile|gap/i.test(marketSizingContent);
   const localCitationDensity = calculateCitationDensity(allContent);
   const localTitleCompliance = calculateActionTitleCompliance(
     sections.map((s) => s.title)
@@ -36,7 +42,8 @@ export async function runAssemblyAndQualityCheck(
   const localPass =
     localCitationDensity >= 0.5 &&
     localTitleCompliance >= 0.5 &&
-    passesSourceTierThreshold(localTierMix);
+    passesSourceTierThreshold(localTierMix) &&
+    triangulationComplete;
 
   if (localPass) {
     return {
@@ -44,8 +51,8 @@ export async function runAssemblyAndQualityCheck(
         citationDensity: localCitationDensity,
         actionTitleCompliance: localTitleCompliance,
         sourceTierMix: localTierMix,
-        marketSizingPresent: true,
-        triangulationComplete: true,
+        marketSizingPresent: marketSizingContent.length > 0,
+        triangulationComplete,
         overallPass: true,
         failedSections: [],
       },

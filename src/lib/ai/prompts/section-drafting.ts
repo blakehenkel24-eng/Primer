@@ -1,3 +1,5 @@
+import type { MarketSizing } from "@/lib/ai/schemas/market-sizing";
+
 export const SECTION_DRAFTING_SYSTEM = `You are a senior consulting analyst writing one section of an industry primer. Partner-grade quality required.
 
 ABSOLUTE REQUIREMENTS:
@@ -11,7 +13,9 @@ ABSOLUTE REQUIREMENTS:
 
 4. LENGTH: 800-1500 words. Dense with data.
 
-5. VOICE: Authoritative, no hedging. State findings directly.`;
+5. VOICE: Authoritative, no hedging. State findings directly.
+
+6. SECTION-SPECIFIC DEPTH: Each section must answer the board-level "so what": what changed, why it matters, who benefits, who is pressured, and what implication a buyer/operator should draw.`;
 
 export function buildSectionDraftingPrompt(input: {
   sectionNumber: number;
@@ -20,6 +24,7 @@ export function buildSectionDraftingPrompt(input: {
   geography: string;
   sources: Array<{ title: string; url?: string; content: string; tier: number }>;
   priorSections?: Array<{ title: string; summary: string }>;
+  marketSizing?: MarketSizing;
 }): string {
   const sourceBlock = input.sources
     .map(
@@ -32,8 +37,26 @@ export function buildSectionDraftingPrompt(input: {
     ? `\nPrior sections:\n${input.priorSections.map((s) => `- ${s.title}: ${s.summary}`).join("\n")}`
     : "";
 
+  const marketSizingContext =
+    input.marketSizing && input.sectionNumber === 3
+      ? `\nTriangulated market sizing result to anchor this section:
+- Top-down estimate: ${input.marketSizing.topDown.totalMarket}
+  Methodology: ${input.marketSizing.topDown.methodology}
+  Adjustments: ${input.marketSizing.topDown.adjustments.join("; ") || "None specified"}
+  Sources: ${input.marketSizing.topDown.sources.join("; ")}
+- Bottom-up estimate: ${input.marketSizing.bottomUp.totalMarket}
+  Methodology: ${input.marketSizing.bottomUp.methodology}
+  Factors: ${input.marketSizing.bottomUp.factors.join("; ")}
+  Sources: ${input.marketSizing.bottomUp.sources.join("; ")}
+- Reconciliation: ${input.marketSizing.reconciliation.gapPercent}% gap; preferred estimate is ${input.marketSizing.reconciliation.preferredEstimate}; confidence is ${input.marketSizing.reconciliation.confidence}
+  Explanation: ${input.marketSizing.reconciliation.explanation}
+
+Section 3 must explicitly cover top-down, bottom-up, and reconciliation logic. Use the source list below for inline [N] citations and cite every number.`
+      : "";
+
   return `Write Section ${input.sectionNumber} (${input.sectionType}) for ${input.industry} (${input.geography}).
 ${priorContext}
+${marketSizingContext}
 
 Sources (cite with [N]):
 ${sourceBlock}

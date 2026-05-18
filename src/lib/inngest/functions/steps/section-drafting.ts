@@ -7,21 +7,24 @@ import {
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SECTION_ORDER } from "@/types/primer";
 import type { SectionDraft } from "@/lib/ai/schemas/section";
+import type { MarketSizing } from "@/lib/ai/schemas/market-sizing";
 import type { GatheredSource } from "./source-gathering";
 
 export async function runSectionDrafting(
   primerId: string,
   industry: string,
   geography: string,
-  sources: GatheredSource[]
+  sources: GatheredSource[],
+  marketSizing?: MarketSizing
 ): Promise<SectionDraft[]> {
   const supabase = createAdminClient();
   const drafts: SectionDraft[] = [];
 
-  // Draft in parallel batches of 2 to respect output token rate limits (8k/min org limit)
-  // Each call requests 3072 max tokens; 2 × 3072 = 6144 tokens/batch, under 8k
-  const batchSize = 2;
-  const BATCH_DELAY_MS = 3_000; // 3s buffer between batches for rate limit headroom
+  // Draft in parallel batches of 3 to respect output token rate limits (8k/min org limit)
+  // Actual output per section ≈ 1,500 tokens; 3 × 1,500 = 4,500/batch, under 8k
+  // callWithRetry() handles any edge-case 429s gracefully
+  const batchSize = 3;
+  const BATCH_DELAY_MS = 2_000; // 2s buffer between batches for rate limit headroom
   for (let i = 0; i < SECTION_ORDER.length; i += batchSize) {
     const batch = SECTION_ORDER.slice(i, i + batchSize);
 
@@ -60,6 +63,7 @@ export async function runSectionDrafting(
             priorSections: drafts
               .slice(0, 3)
               .map((d) => ({ title: d.title, summary: d.content.slice(0, 200) })),
+            marketSizing: section.number === 3 ? marketSizing : undefined,
           }),
           schema: SectionDraftSchema,
           schemaName: "section_draft",
@@ -106,7 +110,8 @@ export async function redraftSections(
   geography: string,
   sources: GatheredSource[],
   existingSections: SectionDraft[],
-  sectionNumbers: number[]
+  sectionNumbers: number[],
+  marketSizing?: MarketSizing
 ): Promise<SectionDraft[]> {
   const supabase = createAdminClient();
   const sectionsToRedraft = SECTION_ORDER.filter((s) =>
@@ -149,6 +154,7 @@ export async function redraftSections(
           .filter((d) => !sectionNumbers.includes(d.sectionNumber))
           .slice(0, 3)
           .map((d) => ({ title: d.title, summary: d.content.slice(0, 200) })),
+        marketSizing: section.number === 3 ? marketSizing : undefined,
       }),
       schema: SectionDraftSchema,
       schemaName: "section_draft",

@@ -13,22 +13,27 @@ export async function runRender(
 ): Promise<RenderResult> {
   const supabase = createAdminClient();
   const html = buildPrimerHtml(title, sections);
-
-  // Upload HTML
   const htmlPath = `primers/${primerId}/primer.html`;
-  await supabase.storage
+  const pdfPath = `primers/${primerId}/primer.pdf`;
+
+  // Upload HTML and generate PDF in parallel — they're independent
+  const [htmlUpload, pdfBuffer] = await Promise.all([
+    supabase.storage
+      .from("primer-outputs")
+      .upload(htmlPath, new Blob([html], { type: "text/html" }), { upsert: true }),
+    generatePdf(html),
+  ]);
+  assertUploadSucceeded(htmlUpload.error, htmlPath);
+
+  // Upload PDF (depends on pdfBuffer from above)
+  const pdfUpload = await supabase.storage
     .from("primer-outputs")
-    .upload(htmlPath, new Blob([html], { type: "text/html" }), { upsert: true });
+    .upload(pdfPath, pdfBuffer, { contentType: "application/pdf", upsert: true });
+  assertUploadSucceeded(pdfUpload.error, pdfPath);
+
   const { data: htmlUrlData } = supabase.storage
     .from("primer-outputs")
     .getPublicUrl(htmlPath);
-
-  // Generate PDF via Browserless
-  const pdfBuffer = await generatePdf(html);
-  const pdfPath = `primers/${primerId}/primer.pdf`;
-  await supabase.storage
-    .from("primer-outputs")
-    .upload(pdfPath, pdfBuffer, { contentType: "application/pdf", upsert: true });
   const { data: pdfUrlData } = supabase.storage
     .from("primer-outputs")
     .getPublicUrl(pdfPath);
@@ -74,10 +79,11 @@ async function generatePdf(html: string): Promise<Buffer> {
 
 function buildPrimerHtml(title: string, sections: SectionDraft[]): string {
   const sectionHtml = sections
+    .slice()
     .sort((a, b) => a.sectionNumber - b.sectionNumber)
     .map(
       (s) =>
-        `<section><h2>${s.title}</h2><div>${markdownToHtml(s.content)}</div></section>`
+        `<section><h2>${escapeHtml(s.title)}</h2><div>${markdownToHtml(s.content)}</div></section>`
     )
     .join("\n");
 
@@ -92,12 +98,12 @@ function buildPrimerHtml(title: string, sections: SectionDraft[]): string {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title}</title>
+  <title>${escapeHtml(title)}</title>
   <style>${PRIMER_CSS}</style>
 </head>
 <body>
   <header>
-    <h1>${title}</h1>
+    <h1>${escapeHtml(title)}</h1>
     <p>Generated: ${generatedDate}</p>
   </header>
   <main>${sectionHtml}</main>
@@ -106,7 +112,7 @@ function buildPrimerHtml(title: string, sections: SectionDraft[]): string {
 }
 
 function markdownToHtml(md: string): string {
-  return md
+  return escapeHtml(md)
     .replace(/^### (.+)$/gm, "<h4>$1</h4>")
     .replace(/^## (.+)$/gm, "<h3>$1</h3>")
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
@@ -115,6 +121,21 @@ function markdownToHtml(md: string): string {
     .replace(/\[(\d+)\]/g, "<sup>[$1]</sup>")
     .replace(/\n\n/g, "</p><p>")
     .replace(/^(?!<)(.+)$/gm, "<p>$1</p>");
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function assertUploadSucceeded(error: { message: string } | null, path: string): void {
+  if (error) {
+    throw new Error(`Failed to upload ${path}: ${error.message}`);
+  }
 }
 
 const PRIMER_CSS = `

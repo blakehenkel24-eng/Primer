@@ -2,6 +2,8 @@ export const RESEARCH_PLANNING_SYSTEM = `You are a research strategist for a con
 
 Rules:
 - 3-5 queries per section (36-60 total)
+- Return exactly 12 sections, one for each required primer section, with no duplicates or omissions
+- Use exact sectionType ids: executive_summary, industry_definition, market_sizing, market_growth, value_chain, porters_five_forces, competitive_landscape, key_players, ma_activity, regulatory, technology_disruption, outlook
 - Target specific data points, not general overviews
 - Prioritize queries likely to surface Tier-1 sources (government data, premium research)
 - Include company-specific queries for Key Players section
@@ -26,5 +28,5 @@ Scope:
 
 Sections: 1.Executive Summary 2.Industry Definition 3.Market Sizing 4.Market Growth 5.Value Chain 6.Porter's Five Forces 7.Competitive Landscape 8.Key Players 9.M&A Activity 10.Regulatory 11.Technology & Disruption 12.Outlook
 
-For each, provide 3-5 queries with intent and preferred source types.`;
+For each, provide its exact section number, exact sectionType id, and 3-5 queries with intent and preferred source types.`;
 }

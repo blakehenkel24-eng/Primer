@@ -1,7 +1,6 @@
 import { inngest } from "@/lib/inngest/client";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { runScopeClarification } from "./steps/scope-clarification";
-import { runResearchPlanning } from "./steps/research-planning";
+import { runScopeAndPlan } from "./steps/scope-and-plan";
 import { runSourceGathering } from "./steps/source-gathering";
 import { runSectionDrafting, redraftSections } from "./steps/section-drafting";
 import { runMarketSizing } from "./steps/market-sizing";
@@ -44,25 +43,19 @@ export const generatePrimer = inngest.createFunction(
       // Capture data before TypeScript narrowing loses the type
       const primer: typeof primerQuery.data = primerQuery.data;
 
-      // Stage 1: Scope Clarification
-      const scope = await step.run("scope-clarification", async () => {
+      // Stages 1+2 combined: Scope Clarification + Research Planning (single Claude call)
+      const scopeAndPlan = await step.run("scope-and-plan", async () => {
         await updateProgress(primerId, 1);
-        const result = await runScopeClarification({
+        const result = await runScopeAndPlan({
           industry: primer.industry,
           geography: primer.geography,
           scopeNotes: primer.scope_notes ?? undefined,
         });
-        await updateProgress(primerId, 1);
-        return result;
-      });
-
-      // Stage 2: Research Planning
-      const researchPlan = await step.run("research-planning", async () => {
-        await updateProgress(primerId, 2);
-        const result = await runResearchPlanning(scope);
         await updateProgress(primerId, 2);
         return result;
       });
+      // Extract research plan portion for source gathering
+      const researchPlan = { sections: scopeAndPlan.sections };
 
       // Stage 3: Source Gathering
       const sources = await step.run("source-gathering", async () => {
@@ -72,30 +65,31 @@ export const generatePrimer = inngest.createFunction(
         return result;
       });
 
-      // Stages 4 & 5: Section Drafting + Market Sizing (parallel — both only need sources)
-      const [sectionsResult] = await Promise.all([
-        step.run("section-drafting", async () => {
-          await updateProgress(primerId, 4);
-          const result = await runSectionDrafting(
-            primerId,
-            primer.industry,
-            primer.geography,
-            sources
-          );
-          await updateProgress(primerId, 4);
-          return result;
-        }),
-        step.run("market-sizing", async () => {
-          await updateProgress(primerId, 5);
-          const result = await runMarketSizing(
-            primer.industry,
-            primer.geography,
-            sources
-          );
-          await updateProgress(primerId, 5);
-          return result;
-        }),
-      ]);
+      // Stage 4: Market Sizing. This feeds Section 3 so the primer uses the triangulation.
+      const marketSizing = await step.run("market-sizing", async () => {
+        await updateProgress(primerId, 4);
+        const result = await runMarketSizing(
+          primer.industry,
+          primer.geography,
+          sources
+        );
+        await updateProgress(primerId, 4);
+        return result;
+      });
+
+      // Stage 5: Section Drafting
+      const sectionsResult = await step.run("section-drafting", async () => {
+        await updateProgress(primerId, 5);
+        const result = await runSectionDrafting(
+          primerId,
+          primer.industry,
+          primer.geography,
+          sources,
+          marketSizing
+        );
+        await updateProgress(primerId, 5);
+        return result;
+      });
       let sections = sectionsResult;
 
       // Stage 6: Assembly & Quality Check (with targeted reflection loop)
@@ -117,7 +111,8 @@ export const generatePrimer = inngest.createFunction(
             primer.geography,
             sources,
             sections,
-            failedNumbers
+            failedNumbers,
+            marketSizing
           );
           result = await runAssemblyAndQualityCheck(sections, sources);
         }
