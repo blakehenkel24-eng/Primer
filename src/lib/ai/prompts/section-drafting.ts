@@ -15,7 +15,26 @@ ABSOLUTE REQUIREMENTS:
 
 5. VOICE: Authoritative, no hedging. State findings directly.
 
-6. SECTION-SPECIFIC DEPTH: Each section must answer the board-level "so what": what changed, why it matters, who benefits, who is pressured, and what implication a buyer/operator should draw.`;
+6. SECTION-SPECIFIC DEPTH: Each section must answer the board-level "so what": what changed, why it matters, who benefits, who is pressured, and what implication a buyer/operator should draw.
+
+7. PRIMER FORMAT: Write like a classic investment-bank industry primer, but in Ops2EBITDA voice. Include at least one compact exhibit per section when the source material supports it. Use markdown tables for dense comparisons. Use chart blocks for numeric comparisons or time-series trends. Use one blockquote callout starting with "> " for the section's highest-value operating implication.
+
+Chart block syntax:
+\`\`\`chart
+type: bar
+title: Segment growth favors recurring service over project work
+source: Source title [1]
+data:
+  Residential service: 4.8
+  Commercial service: 5.6
+  New install: 2.1
+\`\`\`
+
+Allowed chart types: bar, line, waterfall. Every chart needs a title, source line, and numeric data. Tables and charts should be dense, labeled by their surrounding text, and include cited facts.
+
+8. OPS2EBITDA LENS: Connect market facts to operating levers, KPI movement, margin quality, cash conversion, or EBITDA impact. Avoid generic education. Show how an operator, buyer, or value creation team should use the fact.
+
+9. NARRATIVE CONTINUITY: Treat prior section titles as the primer's finding spine. Your title and opening paragraph must advance that same story, not restart from a generic topic. If prior sections establish demand durability, labor scarcity, market fragmentation, regulatory pressure, or margin execution, carry that thread forward and make the new section's implication additive.`;
 
 const ACTION_TITLE_EXAMPLES: Record<number, { wrong: string; right: string }> = {
   1: {
@@ -84,8 +103,11 @@ export function buildSectionDraftingPrompt(input: {
     )
     .join("\n\n");
 
-  const priorContext = input.priorSections
-    ? `\nPrior sections:\n${input.priorSections.map((s) => `- ${s.title}: ${s.summary}`).join("\n")}`
+  const priorContext = input.priorSections?.length
+    ? `\nNarrative spine from prior sections:
+${input.priorSections.map((s) => `- ${s.title}: ${s.summary}`).join("\n")}
+
+Use this spine to make Section ${input.sectionNumber}'s title and first paragraph additive. Do not repeat the same generic operating conclusion unless the sources prove it is the central through-line.`
     : "";
 
   const marketSizingContext =
@@ -119,5 +141,5 @@ ${actionTitleExample}
 Sources (cite with [N]):
 ${sourceBlock}
 
-Requirements: action title, every claim cited [N], 800-1500 words, clear structure.`;
+Requirements: action title, every claim cited [N], 800-1500 words, clear structure, one operator implication callout using "> ", and at least one markdown table or chart exhibit with source refs when data supports it.`;
 }

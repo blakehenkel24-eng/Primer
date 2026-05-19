@@ -10,6 +10,22 @@ import type { SectionDraft } from "@/lib/ai/schemas/section";
 import type { MarketSizing } from "@/lib/ai/schemas/market-sizing";
 import type { GatheredSource } from "./source-gathering";
 
+export function buildPriorSectionContext(
+  sections: SectionDraft[],
+  maxSummaryChars = 240
+): Array<{ title: string; summary: string }> {
+  return sections
+    .slice()
+    .sort((a, b) => a.sectionNumber - b.sectionNumber)
+    .map((section) => ({
+      title: section.title,
+      summary: section.content
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, maxSummaryChars),
+    }));
+}
+
 export async function runSectionDrafting(
   primerId: string,
   industry: string,
@@ -60,9 +76,7 @@ export async function runSectionDrafting(
             industry,
             geography,
             sources: sourcesToUse,
-            priorSections: drafts
-              .slice(0, 3)
-              .map((d) => ({ title: d.title, summary: d.content.slice(0, 200) })),
+            priorSections: buildPriorSectionContext(drafts),
             marketSizing: section.number === 3 ? marketSizing : undefined,
           }),
           schema: SectionDraftSchema,
@@ -150,10 +164,9 @@ export async function redraftSections(
         industry,
         geography,
         sources: sourcesToUse,
-        priorSections: existingSections
-          .filter((d) => !sectionNumbers.includes(d.sectionNumber))
-          .slice(0, 3)
-          .map((d) => ({ title: d.title, summary: d.content.slice(0, 200) })),
+        priorSections: buildPriorSectionContext(
+          existingSections.filter((d) => !sectionNumbers.includes(d.sectionNumber))
+        ),
         marketSizing: section.number === 3 ? marketSizing : undefined,
       }),
       schema: SectionDraftSchema,

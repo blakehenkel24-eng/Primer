@@ -1,0 +1,11 @@
+{
+  "samples": [
+    {
+      "fixture": "hvac-services-us",
+      "sectionNumber": 1,
+      "judgeOverall": "pass",
+      "founderOverall": "pass",
+      "founderNotes": "Replace these examples with 5-10 spot-graded baseline/live sections."
+    }
+  ]
+}

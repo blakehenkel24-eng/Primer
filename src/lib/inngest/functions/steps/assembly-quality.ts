@@ -20,10 +20,15 @@ export interface AssemblyResult {
   failedSectionNumbers: number[];
 }
 
-export async function runAssemblyAndQualityCheck(
+const QUALITY_THRESHOLDS = {
+  citationDensity: 0.85,
+  actionTitleCompliance: 0.9,
+} as const;
+
+export function evaluateLocalQuality(
   sections: SectionDraft[],
   sources: GatheredSource[]
-): Promise<AssemblyResult> {
+): AssemblyResult {
   const allContent = sections.map((s) => s.content).join("\n");
   const marketSizingContent =
     sections.find((s) => s.sectionNumber === 3)?.content ?? "";
@@ -36,30 +41,65 @@ export async function runAssemblyAndQualityCheck(
     sections.map((s) => s.title)
   );
   const localTierMix = calculateSourceTierMix(sources.map((s) => s.tier));
+  const tierMixPass = passesSourceTierThreshold(localTierMix);
 
-  // Relaxed thresholds to avoid rate-limit-expensive re-drafts on low API tiers
-  // Citations are optional in schema, action titles no longer enforced via refine
-  const localPass =
-    localCitationDensity >= 0.5 &&
-    localTitleCompliance >= 0.5 &&
-    passesSourceTierThreshold(localTierMix) &&
+  const failedSectionNumbers = new Set<number>();
+
+  if (localCitationDensity < QUALITY_THRESHOLDS.citationDensity) {
+    for (const section of sections) {
+      if (calculateCitationDensity(section.content) < QUALITY_THRESHOLDS.citationDensity) {
+        failedSectionNumbers.add(section.sectionNumber);
+      }
+    }
+  }
+
+  if (localTitleCompliance < QUALITY_THRESHOLDS.actionTitleCompliance) {
+    for (const section of sections) {
+      if (calculateActionTitleCompliance([section.title]) < 1) {
+        failedSectionNumbers.add(section.sectionNumber);
+      }
+    }
+  }
+
+  if (!triangulationComplete) failedSectionNumbers.add(3);
+  if (!tierMixPass) {
+    for (const section of sections) failedSectionNumbers.add(section.sectionNumber);
+  }
+
+  const overallPass =
+    localCitationDensity >= QUALITY_THRESHOLDS.citationDensity &&
+    localTitleCompliance >= QUALITY_THRESHOLDS.actionTitleCompliance &&
+    tierMixPass &&
     triangulationComplete;
 
-  if (localPass) {
-    return {
-      qualityReport: {
-        citationDensity: localCitationDensity,
-        actionTitleCompliance: localTitleCompliance,
-        sourceTierMix: localTierMix,
-        marketSizingPresent: marketSizingContent.length > 0,
-        triangulationComplete,
-        overallPass: true,
-        failedSections: [],
-      },
-      needsRegen: false,
-      failedSectionNumbers: [],
-    };
-  }
+  return {
+    qualityReport: {
+      citationDensity: localCitationDensity,
+      actionTitleCompliance: localTitleCompliance,
+      sourceTierMix: localTierMix,
+      marketSizingPresent: marketSizingContent.length > 0,
+      triangulationComplete,
+      overallPass,
+      failedSections: Array.from(failedSectionNumbers)
+        .sort((a, b) => a - b)
+        .map((sectionNumber) => ({
+          sectionNumber,
+          reason: "Failed one or more deterministic PRD quality gates",
+          suggestedFix: "Re-draft section against citation, action-title, source-tier, and triangulation requirements",
+        })),
+    },
+    needsRegen: !overallPass,
+    failedSectionNumbers: Array.from(failedSectionNumbers).sort((a, b) => a - b),
+  };
+}
+
+export async function runAssemblyAndQualityCheck(
+  sections: SectionDraft[],
+  sources: GatheredSource[]
+): Promise<AssemblyResult> {
+  const localResult = evaluateLocalQuality(sections, sources);
+
+  if (!localResult.needsRegen) return localResult;
 
   // Local checks failed — run Claude for detailed feedback
   const qualityReport = await callClaudeStructured({
@@ -78,11 +118,17 @@ export async function runAssemblyAndQualityCheck(
     schemaDescription: "Quality assessment of primer draft",
   });
 
+  const failedSectionNumbers = new Set([
+    ...localResult.failedSectionNumbers,
+    ...qualityReport.failedSections.map((f) => f.sectionNumber),
+  ]);
+
   return {
-    qualityReport,
-    needsRegen: !qualityReport.overallPass,
-    failedSectionNumbers: qualityReport.failedSections.map(
-      (f) => f.sectionNumber
-    ),
+    qualityReport: {
+      ...qualityReport,
+      overallPass: false,
+    },
+    needsRegen: true,
+    failedSectionNumbers: Array.from(failedSectionNumbers).sort((a, b) => a - b),
   };
 }

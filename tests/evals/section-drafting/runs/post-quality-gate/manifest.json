@@ -1,0 +1,65 @@
+{
+  "runId": "post-quality-gate",
+  "mode": "mock-current",
+  "judge": "deterministic",
+  "gitSha": "2953e08c44d123a40f489940b47a08a8b2081d0c",
+  "promptHash": "3998582baff6",
+  "modelId": "mock-current",
+  "timestamp": "2026-05-18T23:21:51.001Z",
+  "latencyMs": 24,
+  "estimatedCostUsd": 0,
+  "trusted": false,
+  "calibration": {
+    "trusted": false,
+    "sampleCount": 0,
+    "disagreementRate": 1,
+    "threshold": 0.2,
+    "disagreements": [],
+    "summary": "not founder-calibrated: missing tests/evals/section-drafting/founder-calibration.json"
+  },
+  "scorecard": {
+    "actionTitleCompliance": {
+      "passRate": 1,
+      "value": 1
+    },
+    "citationDensity": {
+      "passRate": 0.9166666666666666,
+      "value": 0.9861111111111112
+    },
+    "sourceTierMix": {
+      "passRate": 1,
+      "value": 0.6666666666666665
+    },
+    "triangulation": {
+      "passRate": 1,
+      "value": 1
+    },
+    "hallucinationRate": {
+      "passRate": 1,
+      "value": 0
+    },
+    "completeness": {
+      "passRate": 1,
+      "value": 1
+    },
+    "narrativeCoherence": {
+      "passRate": 1,
+      "value": 1
+    },
+    "portability": {
+      "passRate": 1,
+      "value": 1
+    },
+    "voice": {
+      "passRate": 1,
+      "value": 1
+    },
+    "calibratedHumility": {
+      "passRate": 1,
+      "value": 1
+    },
+    "overallPassRate": 0.9166666666666666,
+    "sectionsPassed": 55,
+    "sectionsTotal": 60
+  }
+}

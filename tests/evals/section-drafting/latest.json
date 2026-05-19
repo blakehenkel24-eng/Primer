@@ -1,17 +1,27 @@
 {
   "manifest": {
-    "runId": "iter-1",
+    "runId": "post-quality-gate",
     "mode": "mock-current",
-    "gitSha": "b41f737627789bba39ae59d1a8bec762316f4efa",
-    "promptHash": "6666f62d49be",
+    "judge": "deterministic",
+    "gitSha": "2953e08c44d123a40f489940b47a08a8b2081d0c",
+    "promptHash": "3998582baff6",
     "modelId": "mock-current",
-    "timestamp": "2026-05-18T03:12:02.310Z",
-    "latencyMs": 37,
+    "timestamp": "2026-05-18T23:21:51.001Z",
+    "latencyMs": 24,
     "estimatedCostUsd": 0,
+    "trusted": false,
+    "calibration": {
+      "trusted": false,
+      "sampleCount": 0,
+      "disagreementRate": 1,
+      "threshold": 0.2,
+      "disagreements": [],
+      "summary": "not founder-calibrated: missing tests/evals/section-drafting/founder-calibration.json"
+    },
     "scorecard": {
       "actionTitleCompliance": {
-        "passRate": 0.8333333333333334,
-        "value": 0.8333333333333334
+        "passRate": 1,
+        "value": 1
       },
       "citationDensity": {
         "passRate": 0.9166666666666666,
@@ -34,8 +44,8 @@
         "value": 1
       },
       "narrativeCoherence": {
-        "passRate": 0,
-        "value": 0
+        "passRate": 1,
+        "value": 1
       },
       "portability": {
         "passRate": 1,
@@ -49,8 +59,8 @@
         "passRate": 1,
         "value": 1
       },
-      "overallPassRate": 0,
-      "sectionsPassed": 0,
+      "overallPassRate": 0.9166666666666666,
+      "sectionsPassed": 55,
       "sectionsTotal": 60
     }
   },
@@ -89,8 +99,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -109,15 +119,15 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
           "sectionNumber": 2,
           "scores": {
             "actionTitleCompliance": {
-              "pass": false,
-              "reasoning": "Title names topic."
+              "pass": true,
+              "reasoning": "Title states finding."
             },
             "citationDensity": {
               "value": 1,
@@ -143,8 +153,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -163,8 +173,8 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
-          "topFix": "Rewrite title as a finding."
+          "overall": "pass",
+          "topFix": "No fix needed."
         },
         {
           "sectionNumber": 3,
@@ -197,8 +207,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -251,8 +261,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -271,7 +281,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -305,8 +315,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -325,7 +335,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -359,8 +369,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -379,7 +389,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -413,8 +423,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -433,15 +443,15 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
           "sectionNumber": 8,
           "scores": {
             "actionTitleCompliance": {
-              "pass": false,
-              "reasoning": "Title names topic."
+              "pass": true,
+              "reasoning": "Title states finding."
             },
             "citationDensity": {
               "value": 1,
@@ -467,8 +477,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -487,8 +497,8 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
-          "topFix": "Rewrite title as a finding."
+          "overall": "pass",
+          "topFix": "No fix needed."
         },
         {
           "sectionNumber": 9,
@@ -521,8 +531,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -541,7 +551,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -575,8 +585,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -595,7 +605,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -629,8 +639,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -649,7 +659,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -683,8 +693,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -703,7 +713,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         }
       ],
@@ -743,8 +753,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -763,15 +773,15 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
           "sectionNumber": 2,
           "scores": {
             "actionTitleCompliance": {
-              "pass": false,
-              "reasoning": "Title names topic."
+              "pass": true,
+              "reasoning": "Title states finding."
             },
             "citationDensity": {
               "value": 1,
@@ -797,8 +807,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -817,8 +827,8 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
-          "topFix": "Rewrite title as a finding."
+          "overall": "pass",
+          "topFix": "No fix needed."
         },
         {
           "sectionNumber": 3,
@@ -851,8 +861,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -905,8 +915,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -925,7 +935,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -959,8 +969,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -979,7 +989,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -1013,8 +1023,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1033,7 +1043,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -1067,8 +1077,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1087,15 +1097,15 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
           "sectionNumber": 8,
           "scores": {
             "actionTitleCompliance": {
-              "pass": false,
-              "reasoning": "Title names topic."
+              "pass": true,
+              "reasoning": "Title states finding."
             },
             "citationDensity": {
               "value": 1,
@@ -1121,8 +1131,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1141,8 +1151,8 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
-          "topFix": "Rewrite title as a finding."
+          "overall": "pass",
+          "topFix": "No fix needed."
         },
         {
           "sectionNumber": 9,
@@ -1175,8 +1185,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1195,7 +1205,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -1229,8 +1239,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1249,7 +1259,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -1283,8 +1293,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1303,7 +1313,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -1337,8 +1347,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1357,7 +1367,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         }
       ],
@@ -1397,8 +1407,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1417,15 +1427,15 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
           "sectionNumber": 2,
           "scores": {
             "actionTitleCompliance": {
-              "pass": false,
-              "reasoning": "Title names topic."
+              "pass": true,
+              "reasoning": "Title states finding."
             },
             "citationDensity": {
               "value": 1,
@@ -1451,8 +1461,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1471,8 +1481,8 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
-          "topFix": "Rewrite title as a finding."
+          "overall": "pass",
+          "topFix": "No fix needed."
         },
         {
           "sectionNumber": 3,
@@ -1505,8 +1515,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1559,8 +1569,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1579,7 +1589,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -1613,8 +1623,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1633,7 +1643,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -1667,8 +1677,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1687,7 +1697,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -1721,8 +1731,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1741,15 +1751,15 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
           "sectionNumber": 8,
           "scores": {
             "actionTitleCompliance": {
-              "pass": false,
-              "reasoning": "Title names topic."
+              "pass": true,
+              "reasoning": "Title states finding."
             },
             "citationDensity": {
               "value": 1,
@@ -1775,8 +1785,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1795,8 +1805,8 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
-          "topFix": "Rewrite title as a finding."
+          "overall": "pass",
+          "topFix": "No fix needed."
         },
         {
           "sectionNumber": 9,
@@ -1829,8 +1839,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1849,7 +1859,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -1883,8 +1893,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1903,7 +1913,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -1937,8 +1947,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -1957,7 +1967,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -1991,8 +2001,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2011,7 +2021,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         }
       ],
@@ -2051,8 +2061,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2071,15 +2081,15 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
           "sectionNumber": 2,
           "scores": {
             "actionTitleCompliance": {
-              "pass": false,
-              "reasoning": "Title names topic."
+              "pass": true,
+              "reasoning": "Title states finding."
             },
             "citationDensity": {
               "value": 1,
@@ -2105,8 +2115,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2125,8 +2135,8 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
-          "topFix": "Rewrite title as a finding."
+          "overall": "pass",
+          "topFix": "No fix needed."
         },
         {
           "sectionNumber": 3,
@@ -2159,8 +2169,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2213,8 +2223,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2233,7 +2243,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -2267,8 +2277,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2287,7 +2297,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -2321,8 +2331,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2341,7 +2351,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -2375,8 +2385,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2395,15 +2405,15 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
           "sectionNumber": 8,
           "scores": {
             "actionTitleCompliance": {
-              "pass": false,
-              "reasoning": "Title names topic."
+              "pass": true,
+              "reasoning": "Title states finding."
             },
             "citationDensity": {
               "value": 1,
@@ -2429,8 +2439,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2449,8 +2459,8 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
-          "topFix": "Rewrite title as a finding."
+          "overall": "pass",
+          "topFix": "No fix needed."
         },
         {
           "sectionNumber": 9,
@@ -2483,8 +2493,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2503,7 +2513,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -2537,8 +2547,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2557,7 +2567,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -2591,8 +2601,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2611,7 +2621,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -2645,8 +2655,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2665,7 +2675,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         }
       ],
@@ -2705,8 +2715,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2725,15 +2735,15 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
           "sectionNumber": 2,
           "scores": {
             "actionTitleCompliance": {
-              "pass": false,
-              "reasoning": "Title names topic."
+              "pass": true,
+              "reasoning": "Title states finding."
             },
             "citationDensity": {
               "value": 1,
@@ -2759,8 +2769,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2779,8 +2789,8 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
-          "topFix": "Rewrite title as a finding."
+          "overall": "pass",
+          "topFix": "No fix needed."
         },
         {
           "sectionNumber": 3,
@@ -2813,8 +2823,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2867,8 +2877,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2887,7 +2897,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -2921,8 +2931,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2941,7 +2951,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -2975,8 +2985,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -2995,7 +3005,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -3029,8 +3039,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -3049,15 +3059,15 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
           "sectionNumber": 8,
           "scores": {
             "actionTitleCompliance": {
-              "pass": false,
-              "reasoning": "Title names topic."
+              "pass": true,
+              "reasoning": "Title states finding."
             },
             "citationDensity": {
               "value": 1,
@@ -3083,8 +3093,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -3103,8 +3113,8 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
-          "topFix": "Rewrite title as a finding."
+          "overall": "pass",
+          "topFix": "No fix needed."
         },
         {
           "sectionNumber": 9,
@@ -3137,8 +3147,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -3157,7 +3167,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -3191,8 +3201,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -3211,7 +3221,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -3245,8 +3255,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -3265,7 +3275,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         },
         {
@@ -3299,8 +3309,8 @@
               "missing": []
             },
             "narrativeCoherence": {
-              "pass": false,
-              "reasoning": "Titles are topic-like or incoherent."
+              "pass": true,
+              "reasoning": "Titles read as a coherent finding stack."
             },
             "portability": {
               "pass": true,
@@ -3319,7 +3329,7 @@
               "reasoning": "Acknowledges proxy limits where data is sparse."
             }
           },
-          "overall": "fail",
+          "overall": "pass",
           "topFix": "No fix needed."
         }
       ],

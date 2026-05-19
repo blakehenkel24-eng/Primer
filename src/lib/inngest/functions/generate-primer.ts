@@ -12,9 +12,8 @@ import {
   markGenerationFailed,
 } from "./helpers/progress";
 
-// Set to 0 to skip re-draft loop — 8k output tokens/min org limit makes retries impractical
-// Increase when on a higher Anthropic billing tier (Build tier = 80k/min)
-const MAX_QUALITY_RETRIES = 0;
+// Keep retries configurable: low API tiers can fail fast, higher tiers can redraft.
+const MAX_QUALITY_RETRIES = Number(process.env.PRIMER_MAX_QUALITY_RETRIES ?? "1");
 
 export const generatePrimer = inngest.createFunction(
   {
@@ -115,6 +114,13 @@ export const generatePrimer = inngest.createFunction(
             marketSizing
           );
           result = await runAssemblyAndQualityCheck(sections, sources);
+        }
+
+        if (result.needsRegen) {
+          const failed = result.failedSectionNumbers.join(", ") || "unknown";
+          throw new Error(
+            `Quality gate failed after ${retries} redraft attempt(s). Failed sections: ${failed}`
+          );
         }
 
         await updateProgress(primerId, 6);

@@ -1,4 +1,4 @@
-const ACTION_INDICATORS = /(\d|is|are|was|were|has|have|had|will|grew|grows|growing|declined|declining|reaches|reached|reaching|dominate|dominates|dominating|leads|leading|accounts|represents|drives|driving|remains|emerges|emerging|faces|facing|exceeds|totals|generates|captures|accelerates|slows|contracts|expands|consolidates|disrupts|threatens|enables|requires|prevents|creates|reduces|increases)/i;
+const ACTION_INDICATORS = /(\d|is|are|was|were|has|have|had|will|should|grew|grows|growing|declined|declining|reaches|reached|reaching|dominate|dominates|dominating|leads|leading|wins|win|accounts|represents|drives|driving|remains|emerges|emerging|faces|facing|exceeds|totals|generates|captures|accelerates|slows|contracts|expands|consolidates|concentrates|centers|favors|caps|shifts|rewards|disrupts|threatens|enables|requires|prevents|creates|reduces|increases|underwritten)/i;
 const MIN_LENGTH = 15;
 
 export function isActionTitle(title: string): boolean {

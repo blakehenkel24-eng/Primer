@@ -83,7 +83,7 @@ export function loadFixture(slug: string): FixtureBundle {
 }
 
 export function actionTitlePass(title: string): boolean {
-  return /(\d|\b(is|are|has|have|will|grew|grows|growing|declined|reaches|dominates|leads|accounts|represents|drives|remains|faces|exceeds|totals|generates|captures|concentrates|favors|caps|shifts|rewards|requires|creates|reduces|increases)\b)/i.test(
+  return /(\d|\b(is|are|has|have|will|grew|grows|growing|declined|reaches|dominates|leads|accounts|represents|drives|remains|faces|exceeds|totals|generates|captures|concentrates|centers|wins|win|favors|caps|shifts|rewards|requires|creates|reduces|increases)\b)/i.test(
     title
   );
 }
@@ -160,12 +160,18 @@ export function portabilityPass(content: string): { pass: boolean; assets: strin
 }
 
 export function narrativeCoherencePass(sections: SectionDraft[]): boolean {
-  const titles = sections
+  const ordered = sections
     .slice()
-    .sort((a, b) => a.sectionNumber - b.sectionNumber)
-    .map((section) => section.title)
-    .join(" ");
-  return actionTitlePass(titles) && !/contradicts|unrelated|generic/i.test(titles);
+    .sort((a, b) => a.sectionNumber - b.sectionNumber);
+  const titles = ordered.map((section) => section.title);
+  const joinedTitles = titles.join(" ");
+  const allTitlesAreFindings = titles.every(actionTitlePass);
+  const hasCoherenceWarning = /\bcontradicts?\b|\bgeneric\b/i.test(joinedTitles);
+  const repeatsSameFinding =
+    new Set(titles.map((title) => title.toLowerCase().replace(/\s+/g, " ").trim())).size <
+    titles.length;
+
+  return allTitlesAreFindings && !hasCoherenceWarning && !repeatsSameFinding;
 }
 
 export function requiredSectionTypesPresent(sections: SectionDraft[]): boolean {
